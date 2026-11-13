@@ -35,7 +35,7 @@ async function withBusyState(setBusy: (busy: boolean) => void, action: () => Pro
  * The pieces are shown live below, and the surface hierarchy that used to be
  * missing — toast vs. alert banner vs. modal — now sits with them, decided on the
  * axis of who ends the message rather than how urgent it feels. Motion
- * duration/easing is the remaining undecided item.
+ * runs on one scale of durations and easings that the library ships and reads.
  */
 @customElement('house-feedback-section')
 export class FeedbackSection extends LitElement {
@@ -158,10 +158,20 @@ export class FeedbackSection extends LitElement {
         </p>
       </u-group-box>
 
-      <u-group-box level="2" title="Not yet decided">
+      <u-group-box level="2" title="Motion — one scale for durations and easings">
         <p>
-          Motion duration/easing values exist scattered across the codebase rather than
-          standardized in one place.
+          Everything the library animates reads four durations and three easings:
+          <code>--u-duration-instant</code>, <code>-fast</code>, <code>-normal</code> and
+          <code>-slow</code> (80, 140, 220 and 320 ms), and <code>--u-ease-standard</code>,
+          <code>--u-ease-decelerate</code> and <code>--u-ease-accelerate</code>. Read these in your own
+          transitions instead of writing a number, so a screen of yours moves at the same speed as the
+          library's surfaces.
+        </p>
+        <p>
+          The library also carries <code>prefers-reduced-motion</code> for you: under it the four
+          durations become <code>0ms</code>, so anything that moves through these tokens stops moving
+          without a rule of your own. A transition with a literal duration opts out of that, which is
+          the reason to use the tokens.
         </p>
       </u-group-box>
     `;

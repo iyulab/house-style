@@ -128,11 +128,19 @@ export class LayoutSection extends LitElement {
         </p>
       </u-group-box>
 
-      <u-group-box level="2" title="Not yet decided">
+      <u-group-box level="2" title="Screen size — when the sidebar becomes a drawer">
         <p>
-          Beyond the breakpoint computation itself, there is no written rule yet for
-          exactly which width converts the sidebar into a drawer.
+          The shell measures its own width and names three sizes. Below <code>768px</code> it is
+          <code>small</code>: the sidebar is hidden and the mobile header opens it as a drawer. From
+          <code>768px</code> to just under <code>1024px</code> it is <code>medium</code>: the sidebar
+          is slim, and opening it shows it as a modal over the page. From <code>1024px</code> up it is
+          <code>large</code>: the sidebar is full, or slim after the collapse toggle. Those two
+          numbers are the defaults of <code>layout.breakpoints</code>; set the pair
+          (<code>[768, 1024]</code>) in the layout config to move them.
         </p>
+      </u-group-box>
+
+      <u-group-box level="2" title="Not yet decided">
         <p>
           Density is only half-answered: <code>--u-density</code> moves type and control heights,
           but table row height, form row spacing and a named "compact" variant are not on any axis
