@@ -11,6 +11,7 @@
  *
  * Screen recipes (the guide shows each one):
  *   list   = u-page-header → u-list-page (filters · applied · appearance="card": toolbar · table · pager)
+ *            u-list-page fills the height its screen gives it — a card with few or no rows still reaches the bottom of the window
  *   detail = side sheet: head (id · status · one primary action) → steps → u-info-section strip → tabs → cards
  *   edit   = side sheet with .hs-fieldset sections and a pinned u-action-bar (summary slot)
  *

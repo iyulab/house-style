@@ -4,7 +4,7 @@
 
 ### Changed
 
-- **A form section's title reads in the body ink.** The patterns set `--form-section-title-color: var(--u-txt-color)`, the token `@iyulab/enterprise`'s `FormSection` reads for its title (its own default is the accent colour one step darker), so a React form and `.hs-fieldset` draw the same section under the theme. The pattern notes now say that `FormSection` / `FormRow` and `.hs-fieldset` / `.hs-grid-2` are one look in two spellings, and describe the side sheet's edge: `u-side-panel` is a transient overlay at the inline end by default, `placement="left"` with `contained` sits against the content area's start edge, and a form that must keep the list's identifying columns in view docks with `u-master-detail-layout` `detail-placement="start"`.
+- **A form section's title reads in the body ink.** The patterns set `--form-section-title-color: var(--u-txt-color)`, the token `@iyulab/enterprise`'s `FormSection` reads for its title (its own default is the accent colour one step darker), so a React form and `.hs-fieldset` draw the same section under the theme. The list recipe notes that `u-list-page` fills the height its screen gives it (`@iyulab/enterprise`), so a card with few or no rows still reaches the bottom of the window. The pattern notes now say that `FormSection` / `FormRow` and `.hs-fieldset` / `.hs-grid-2` are one look in two spellings, and describe the side sheet's edge: `u-side-panel` is a transient overlay at the inline end by default, `placement="left"` with `contained` sits against the content area's start edge, and a form that must keep the list's identifying columns in view docks with `u-master-detail-layout` `detail-placement="start"`.
 
 ## [0.13.0] - 2026-11-11
 
