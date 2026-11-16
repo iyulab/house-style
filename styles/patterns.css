@@ -14,6 +14,15 @@
  *   detail = side sheet: head (id · status · one primary action) → steps → u-info-section strip → tabs → cards
  *   edit   = side sheet with .hs-fieldset sections and a pinned u-action-bar (summary slot)
  *
+ * One form look, two spellings: React screens use `FormSection` / `FormRow` from `@iyulab/enterprise/react`
+ * (a titled section is a named group; the title takes the body ink through the token below), any other
+ * markup uses `.hs-fieldset` / `.hs-grid-2`. They draw the same section — pick by framework, not by look.
+ *
+ * The side sheet's edge: the sheet is a transient overlay (`u-side-panel`, the inline end by default). Beside an
+ * app sidebar, `placement="left"` with `contained` puts it against the content area's start edge. When the list's
+ * identifying columns must stay in view while the form is open, dock the form instead: `u-master-detail-layout`
+ * `detail-placement="start"` (`@iyulab/modern-app`) — the list keeps its place and the form takes the start side.
+ *
  * Rules the patterns encode:
  *   · one filled (main-action) button per view — the rest are outlined, plain or in a menu
  *   · conditions fold, results open — the table starts in the top third of the screen
@@ -23,6 +32,14 @@
  * ========================================================================== */
 
 @layer iyu.base, iyu.house;
+
+/* A form section's title reads in the body ink, like the rest of the form's text — `FormSection`'s own default is the
+   accent colour one step darker. */
+@layer iyu.house {
+  :root {
+    --form-section-title-color: var(--u-txt-color);
+  }
+}
 
 /* Cell marks (`.hs-num` · `.hs-id` · `.hs-empty` · `.hs-due` …) live in their own file so a table's
    shadow root can adopt them as a stylesheet — see marks.css. */
