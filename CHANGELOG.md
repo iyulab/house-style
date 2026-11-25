@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- The bulk-action tint on a selected `u-list-page` / `u-rich-table` toolbar is also applied on Chrome and Edge 90–124, where the
+  `selected` state is published as `--selected`: the rules read both forms (`:is(:state(selected), :--selected)`).
+
 ## [0.14.0] - 2026-11-18
 
 ### Changed

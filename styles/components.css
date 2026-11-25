@@ -215,9 +215,10 @@ u-list-page[appearance='card'] > u-action-bar[slot='toolbar']::part(summary) {
   font-weight: 600;
   color: var(--u-txt-color);
 }
-u-list-page[appearance='card']:state(selected)::part(toolbar),
-u-rich-table:state(selected)::part(toolbar),
-u-rich-table:state(selected)::part(selection-bar) {
+/* :is() — Chromium below 125 publishes the state as --selected (a plain name is refused); the engine drops the form it does not know. */
+u-list-page[appearance='card']:is(:state(selected), :--selected)::part(toolbar),
+u-rich-table:is(:state(selected), :--selected)::part(toolbar),
+u-rich-table:is(:state(selected), :--selected)::part(selection-bar) {
   background-color: var(--u-primary-bg-color);
 }
 u-rich-table::part(toolbar),
