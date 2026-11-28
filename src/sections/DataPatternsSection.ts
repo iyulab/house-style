@@ -458,6 +458,31 @@ table.stylesheets = [sheet];</code></pre>
           ></u-record-picker>
         </u-group-box>
 
+        <u-group-box level="2" title="Where a record is edited — dialog, side panel, or its own page">
+          <p>
+            Pick by what the person has to keep in view, and whether the screen needs an address of its own.
+          </p>
+          <table class="hs-table hs-table--top">
+            <thead>
+              <tr><th>Surface</th><th>Use it for</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>u-dialog</code></td>
+                <td>Confirming an action — above all one that is hard to undo — and a few fields that are all visible at once.</td>
+              </tr>
+              <tr>
+                <td><code>u-side-panel</code></td>
+                <td>Viewing or editing one record while the list it came from stays in view, with one save.</td>
+              </tr>
+              <tr>
+                <td>A page of its own</td>
+                <td>Several sections or child tables, or an address of its own — a link to it that survives a reload.</td>
+              </tr>
+            </tbody>
+          </table>
+        </u-group-box>
+
         <u-group-box level="2" title="Edit form — assembled, not a dedicated kit">
           <p>
             Same story as the list screen: no purpose-built "edit-form kit" component

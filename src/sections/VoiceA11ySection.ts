@@ -1,18 +1,22 @@
 import { LitElement, html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 
+import { Locale, type LocaleMessageKey } from '@iyulab/components/dist/utilities/Locale.js';
 import '@iyulab/components/dist/components/input/UInput.js';
 import '@iyulab/components/dist/components/field/UField.js';
 import '@iyulab/modern-app/dist/components/PageHeader.js';
 import '@iyulab/modern-app/dist/components/GroupBox.js';
 import '@iyulab/modern-app/dist/components/InfoSection.js';
 
+/** Action labels the component library draws itself — the table below reads them from the library, not from this page. */
+const SHIPPED_WORDS: LocaleMessageKey[] = ['apply', 'cancel', 'confirm', 'ok', 'close', 'copy', 'remove', 'search'];
+
 /**
  * §7 Voice & tone + accessibility.
  *
  * Graded "partial" — a few concrete, already-built pieces shown live below;
- * the parts that would require inventing new normative content (a contrast
- * standard document, a writing glossary) are named as gaps, not filled in.
+ * the part that would require inventing new normative content (a contrast
+ * standard document) is named as a gap, not filled in.
  */
 @customElement('house-voice-a11y-section')
 export class VoiceA11ySection extends LitElement {
@@ -67,11 +71,38 @@ export class VoiceA11ySection extends LitElement {
         </p>
       </u-group-box>
 
+      <u-group-box level="2" title="Words — the labels the components already use">
+        <p>
+          There is no separate glossary: an action is called what the shipped components call it, so a
+          button an app writes and a button a component draws read alike.
+        </p>
+        <table class="hs-table hs-table--compact">
+          <thead>
+            <tr><th>English</th><th>Korean</th></tr>
+          </thead>
+          <tbody>
+            ${SHIPPED_WORDS.map(
+              (key) => html`<tr>
+                <td>${Locale.getValue(key, undefined, 'en')}</td>
+                <td lang="ko">${Locale.getValue(key, undefined, 'ko')}</td>
+              </tr>`,
+            )}
+          </tbody>
+        </table>
+        <p>
+          Words the component library does not draw follow the package that does:
+          <span lang="ko" style="word-break: keep-all">저장</span> (Save) and <span lang="ko" style="word-break: keep-all">삭제</span> (Delete) as in the data tables,
+          <span lang="ko" style="word-break: keep-all">뒤로</span> for going back a page and <span lang="ko" style="word-break: keep-all">이전</span> /
+          <span lang="ko" style="word-break: keep-all">다음</span> for a wizard's steps as in the app shell.
+        </p>
+      </u-group-box>
+
       <u-group-box level="2" title="Not yet decided">
         <p>
           There is no public-facing accessibility standard document yet (a minimum
-          contrast ratio, a focus-ring specification) for consumers to reference, and
-          no UX-writing glossary yet.
+          contrast ratio, a focus-ring specification) for consumers to reference.
+          Two packages word the same loading state differently in Korean, and which
+          one is the house word is not settled.
         </p>
       </u-group-box>
     `;
