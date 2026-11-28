@@ -4,8 +4,13 @@
 
 ### Fixed
 
-- The bulk-action tint on a selected `u-list-page` / `u-rich-table` toolbar is also applied on Chrome and Edge 90–124, where the
-  `selected` state is published as `--selected`: the rules read both forms (`:is(:state(selected), :--selected)`).
+- The cell marks are loaded again. In 0.14.0 the `@import` of `marks.css` stood after a rule in `patterns.css`, so browsers and
+  bundlers ignored it and `.hs-num`, `.hs-center`, `.hs-nowrap`, `.hs-muted`, `.hs-strong`, `.hs-id`, `.hs-empty` and
+  `.hs-due` were absent (a header cell `th.hs-num` was still aligned). Only 0.14.0 is affected. A workaround that imports
+  `marks.css` from the application can be removed.
+- The bulk-action tint on a selected `u-list-page` / `u-rich-table` toolbar reads both forms of the `selected` state
+  (`:is(:state(selected), :--selected)`). On Chrome and Edge 90–124, which only accept `--selected`, it takes effect together
+  with the next releases of `@iyulab/enterprise` and `@iyulab/data-components`, which publish that form.
 
 ## [0.14.0] - 2026-11-18
 

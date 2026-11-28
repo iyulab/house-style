@@ -34,6 +34,11 @@
 
 @layer iyu.base, iyu.house;
 
+/* Cell marks (`.hs-num` · `.hs-id` · `.hs-empty` · `.hs-due` …) live in their own file so a table's
+   shadow root can adopt them as a stylesheet — see marks.css. An `@import` takes effect only before
+   every rule: add nothing but `@layer` statements above it. */
+@import './marks.css' layer(iyu.house);
+
 /* A form section's title reads in the body ink, like the rest of the form's text — `FormSection`'s own default is the
    accent colour one step darker. */
 @layer iyu.house {
@@ -41,10 +46,6 @@
     --form-section-title-color: var(--u-txt-color);
   }
 }
-
-/* Cell marks (`.hs-num` · `.hs-id` · `.hs-empty` · `.hs-due` …) live in their own file so a table's
-   shadow root can adopt them as a stylesheet — see marks.css. */
-@import './marks.css' layer(iyu.house);
 
 @layer iyu.house {
 
