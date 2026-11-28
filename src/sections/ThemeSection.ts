@@ -310,6 +310,22 @@ import '@iyulab/house-style';                          // fonts + tokens + recip
             </tbody>
           </table>
 
+          <p>
+            A long result scrolls inside its own box; <code>hs-table--sticky-head</code> keeps the column labels in
+            view and <code>hs-table--sticky-foot</code> the totals.
+          </p>
+          <div style="max-height:240px;overflow:auto" tabindex="0" role="region" aria-label="Shipments">
+            <table class="hs-table hs-table--compact hs-table--sticky-head hs-table--sticky-foot">
+              <thead><tr><th>Shipment</th><th>Ship by</th><th class="hs-num">Boxes</th></tr></thead>
+              <tbody>
+                ${Array.from({ length: 20 }, (_, i) => html`
+                  <tr><td>S-${2001 + i}</td><td class="hs-nowrap">2026-11-${String(i + 1).padStart(2, '0')}</td><td class="hs-num">${i + 3}</td></tr>
+                `)}
+              </tbody>
+              <tfoot><tr><td colspan="2" class="hs-strong">Total</td><td class="hs-num hs-strong">250</td></tr></tfoot>
+            </table>
+          </div>
+
           <div class="hs-detail__cols">
             <u-group-box level="3" title="Order O-1042">
               <dl class="hs-dl">

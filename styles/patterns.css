@@ -99,6 +99,19 @@
 .hs-table--compact td,
 .hs-table--compact tfoot td { height: var(--hs-row-compact, 36px); }
 .hs-table--top td { vertical-align: top; padding-block: var(--u-space-sm, 8px); height: auto; }
+/* A long table inside a box that scrolls (`max-height` + `overflow: auto` on the box): the head — and, opted in, the
+   totals — stay in view. Borders are separate here, because collapsed borders belong to the table and would scroll away
+   from the row that stays. Rows pass under both (`z-index: 2`); a column an application pins sideways takes
+   `z-index: 1` on its body cells. */
+.hs-table--sticky-head,
+.hs-table--sticky-foot { border-collapse: separate; border-spacing: 0; }
+.hs-table--sticky-head thead { position: sticky; inset-block-start: 0; z-index: 2; }
+.hs-table--sticky-foot tfoot { position: sticky; inset-block-end: 0; z-index: 2; }
+.hs-table--sticky-foot tfoot :is(td, th) { background: var(--u-bg-color-raised); }
+@media print {
+  .hs-table--sticky-head thead,
+  .hs-table--sticky-foot tfoot { position: static; }
+}
 /* Cells — the marks themselves are in marks.css; a header cell aligns with its values. */
 .hs-table th.hs-num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hs-table th.hs-center { text-align: center; }

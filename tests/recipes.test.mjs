@@ -102,3 +102,19 @@ test('cell marks stand alone and the page theme still imports them', () => {
   const src = readFileSync(fileURLToPath(new URL('../styles/patterns.css', import.meta.url)), 'utf8');
   assert.match(src, /@import '\.\/marks\.css' layer\(iyu\.house\);/);
 });
+
+// ⑸ A table that scrolls inside its own box keeps its head (and, opted in, its totals) in view. The borders are separate
+//   there: collapsed borders belong to the table and scroll away from the cell that stays.
+test('the sticky head and totals variants keep their rows and borders in view', () => {
+  const both = rule(patterns, '.hs-table--sticky-head, .hs-table--sticky-foot');
+  assert.equal(both?.get('border-collapse'), 'separate');
+  assert.equal(both?.get('border-spacing'), '0');
+  const head = rule(patterns, '.hs-table--sticky-head thead');
+  assert.equal(head?.get('position'), 'sticky');
+  assert.equal(head?.get('inset-block-start'), '0');
+  const foot = rule(patterns, '.hs-table--sticky-foot tfoot');
+  assert.equal(foot?.get('position'), 'sticky');
+  assert.equal(foot?.get('inset-block-end'), '0');
+  assert.equal(rule(patterns, '.hs-table--sticky-foot tfoot :is(td, th)')?.get('background'), 'var(--u-bg-color-raised)',
+    'rows pass under the totals — their cells need an opaque surface');
+});

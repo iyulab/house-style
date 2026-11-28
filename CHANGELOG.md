@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **`.hs-table--sticky-head` and `.hs-table--sticky-foot`** keep a plain table's head — and its totals rows — in view while the
+  table scrolls inside a box with its own scrollbar (`max-height` + `overflow: auto`). Rows pass under both (`z-index: 2`;
+  give the body cells of a column you pin sideways `z-index: 1`), the borders stay with the cells, and print keeps the
+  ordinary table. An application rule that made `th` sticky for this can be removed.
+
 ## [0.14.1] - 2026-11-28
 
 ### Fixed
