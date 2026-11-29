@@ -22,6 +22,7 @@ import './data-patterns/CrossPageSelectionDemo.js';
 import './data-patterns/MasterDetailDemo.js';
 import './data-patterns/FilterEmptyStateDemo.js';
 import './data-patterns/EditFormDemo.js';
+import './data-patterns/SheetDemo.js';
 import '../internals/DemoSource.js';
 import listScreenSrc from './data-patterns/ListScreenDemo.ts?raw';
 import searchScreenSrc from './data-patterns/SearchScreenDemo.ts?raw';
@@ -29,6 +30,7 @@ import crossPageSrc from './data-patterns/CrossPageSelectionDemo.ts?raw';
 import masterDetailSrc from './data-patterns/MasterDetailDemo.ts?raw';
 import filterEmptySrc from './data-patterns/FilterEmptyStateDemo.ts?raw';
 import editFormSrc from './data-patterns/EditFormDemo.ts?raw';
+import sheetSrc from './data-patterns/SheetDemo.ts?raw';
 // The cell marks as text — a table renders its cells in a shadow root, which page styles do not reach.
 import cellMarksCss from '../../styles/marks.css?inline';
 
@@ -481,6 +483,20 @@ table.stylesheets = [sheet];</code></pre>
               </tr>
             </tbody>
           </table>
+        </u-group-box>
+
+        <u-group-box level="2" title="A document on screen — sheet and editable lines">
+          <p>
+            A form that reads as one document — to be approved, printed or filed — is <code>.hs-sheet</code>: one
+            bordered surface with <code>.hs-sheet__head</code> (a heavy rule under it, and
+            <code>.hs-sheet__title</code> set letter by letter) and <code>.hs-sheet__section</code> parts that continue
+            on the same surface instead of separate cards. Its lines are <code>.hs-table.hs-table--editable</code>:
+            components with <code>appearance="plain"</code> (or native fields) read as text until pointed at or
+            focused, a computed value is <code>readonly</code>, and <code>.hs-zero</code> keeps a zero quiet. A grid of
+            records that is sorted, filtered or paged edits in <code>u-rich-table</code> instead.
+          </p>
+          <house-sheet-demo></house-sheet-demo>
+          <house-demo-source label="SheetDemo.ts" .source=${sheetSrc}></house-demo-source>
         </u-group-box>
 
         <u-group-box level="2" title="Edit form — assembled, not a dedicated kit">

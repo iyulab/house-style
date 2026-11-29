@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **A sheet for document-like screens.** `.hs-sheet` is one bordered surface with a heavy rule under `.hs-sheet__head`,
+  a spread title (`.hs-sheet__title`, `--hs-tracking-spread`) and `.hs-sheet__section` parts that continue on it; it
+  prints without the frame.
+- **An editable table.** In `.hs-table--editable`, `appearance="plain"` components and native fields in cells read as text
+  until pointed at or focused; `readonly` ones take the disabled surface and `.hs-zero` keeps a zero quiet.
+
 ## [0.15.0] - 2026-11-28
 
 ### Added

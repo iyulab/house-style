@@ -251,4 +251,92 @@ tr[aria-selected='true'] .hs-row-actions {
 }
 .hs-span-all { grid-column: 1 / -1; }
 
+/* ── Sheet — one page that reads as a single document (a form to be approved, a voucher): a bordered surface, a heavy
+ *    rule under its head, sections that continue on the same surface (a hairline between them, not separate cards). ── */
+.hs-sheet {
+  box-sizing: border-box;
+  max-inline-size: 960px;
+  margin-inline: auto;
+  padding: var(--u-space-xl, 20px) clamp(var(--u-space-md, 12px), 4cqi, var(--u-space-2xl, 24px));
+  background: var(--u-panel-bg-color);
+  border: 1px solid var(--u-border-color);
+  border-radius: var(--u-radius-sm, 3px);
+  box-shadow: var(--u-shadow-md);
+}
+.hs-sheet__head {
+  padding-block-end: var(--u-space-md, 12px);
+  border-block-end: 2px solid var(--u-txt-color);
+}
+.hs-sheet__title {
+  margin: 0;
+  font-size: var(--u-text-display-size, 24px);
+  font-weight: var(--u-text-display-weight, 700);
+  line-height: var(--u-text-display-leading, 1.333);
+  letter-spacing: var(--hs-tracking-spread, 0.18em);
+  /* the space after the last letter would push a centred title off centre */
+  padding-inline-start: var(--hs-tracking-spread, 0.18em);
+  text-align: center;
+}
+.hs-sheet > * + * {
+  margin-block-start: var(--u-space-lg, 16px);
+}
+/* a wide table scrolls inside its section instead of pushing the sheet past a narrow screen */
+.hs-sheet__section {
+  overflow-x: auto;
+}
+.hs-sheet__section + .hs-sheet__section {
+  padding-block-start: var(--u-space-lg, 16px);
+  border-block-start: 1px solid var(--u-border-color);
+}
+@media print {
+  .hs-sheet { max-inline-size: none; padding: 0; border: 0; box-shadow: none; }
+}
+
+/* ── Editable table — fields in cells read as text until they are pointed at or focused. For a small table filled in as
+ *    part of a form (document lines); a grid of records edits with `u-rich-table`. Put `appearance="plain"` on the
+ *    components, and give a field the form cannot change `readonly`; `.hs-zero` on a field keeps a zero quiet. ── */
+.hs-table--editable td > :is(u-input, u-select, u-textarea, u-date-picker) {
+  display: block;
+  width: 100%;
+}
+.hs-table--editable td > :is(u-input, u-select, u-textarea, u-date-picker)::part(container) {
+  border: 1px solid transparent;
+  border-radius: var(--u-radius-md, 4px);
+  padding-inline: var(--u-space-xs, 6px);
+}
+.hs-table--editable td > :is(u-input, u-select, u-textarea, u-date-picker):not([readonly], [disabled]):hover::part(container) {
+  border-color: var(--u-input-border-color);
+}
+.hs-table--editable td > :is(u-input, u-select, u-textarea, u-date-picker)[readonly]::part(container) {
+  background: var(--u-bg-color-raised);
+}
+.hs-table--editable td > :is(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--u-space-2xs, 4px) var(--u-space-xs, 6px);
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--u-radius-md, 4px);
+}
+.hs-table--editable td > :is(input, select, textarea):not([readonly], :disabled):hover {
+  border-color: var(--u-input-border-color);
+}
+.hs-table--editable td > :is(input, textarea):read-only,
+.hs-table--editable td > :is(input, select, textarea):disabled {
+  background: var(--u-bg-color-raised);
+}
+.hs-table--editable td > :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--u-focus-ring-color, var(--u-primary-color));
+  outline-offset: 0;
+}
+.hs-table--editable td > .hs-zero,
+.hs-table--editable td > :is(u-input, u-date-picker).hs-zero::part(input),
+.hs-table--editable td > u-textarea.hs-zero::part(textarea) { color: var(--u-txt-color-weaker); }
+.hs-table--editable td.hs-num > :is(input, u-input) { text-align: end; font-variant-numeric: tabular-nums; }
+@media (forced-colors: active) {
+  .hs-table--editable td > :is(input, select, textarea):hover { border-color: CanvasText; }
+}
+
 } /* @layer iyu.house */

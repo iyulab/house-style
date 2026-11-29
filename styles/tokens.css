@@ -543,6 +543,10 @@
   --hs-text-dense-size: calc((var(--u-text-body-size) + var(--u-text-label-size)) / 2);
   --hs-text-hero-size:  calc(var(--u-text-display-size) + 4px);
 
+  /* Spread tracking — for a heading set letter by letter, such as the title across the top of a sheet. Not for running
+     text: Korean takes no positive tracking there. */
+  --hs-tracking-spread: 0.18em;
+
   /* Prose measure — a running paragraph stops around 70 characters a line (`.hs-prose`). */
   --hs-measure: 70ch;
 
