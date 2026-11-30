@@ -9,7 +9,7 @@ import '@iyulab/modern-app/dist/components/GroupBox.js';
 import '@iyulab/modern-app/dist/components/InfoSection.js';
 
 /** Action labels the component library draws itself — the table below reads them from the library, not from this page. */
-const SHIPPED_WORDS: LocaleMessageKey[] = ['apply', 'cancel', 'confirm', 'ok', 'close', 'copy', 'remove', 'search'];
+const SHIPPED_WORDS: LocaleMessageKey[] = ['apply', 'cancel', 'confirm', 'ok', 'close', 'copy', 'remove', 'search', 'loading'];
 
 /**
  * §7 Voice & tone + accessibility.
@@ -101,8 +101,6 @@ export class VoiceA11ySection extends LitElement {
         <p>
           There is no public-facing accessibility standard document yet (a minimum
           contrast ratio, a focus-ring specification) for consumers to reference.
-          Two packages word the same loading state differently in Korean, and which
-          one is the house word is not settled.
         </p>
       </u-group-box>
     `;
