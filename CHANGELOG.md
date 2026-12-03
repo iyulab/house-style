@@ -6,7 +6,8 @@
 
 - **Colours for the shell's bottom bar on a phone** (`@iyulab/modern-app` draws it): the current screen is the accent tint,
   neutral in the `warm` palette, and the bar keeps the page's surface beside the dark sidebar of `contrast`. The guide's
-  Layout page says which screens belong there.
+  Layout page says which screens belong there. The bar is in `@iyulab/modern-app` 0.65.0, so the optional peer floor moves
+  to `>=0.65.0`.
 
 ## [0.16.0] - 2026-11-30
 
