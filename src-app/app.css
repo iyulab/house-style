@@ -7,3 +7,8 @@ samp {
   font-family: var(--u-font-mono);
   font-size: 0.9em;
 }
+
+/* A column a phone has no room for — the order itself, one tap away, has it. */
+@media (max-width: 767px) {
+  .app-wide { display: none; }
+}

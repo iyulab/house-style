@@ -19,26 +19,8 @@ import NewOrderPage from '../pages/NewOrderPage.js';
 
 const base = import.meta.env.BASE_URL + 'app/';
 
-/** Matches `SidebarLayout`'s own documented default split — see the note below. */
+/** Where the shell changes — the width below which it is a phone, and below which the sidebar is slim. */
 const BREAKPOINTS: [number, number] = [768, 1024];
-
-/**
- * `SidebarLayout`'s `state` defaults to the hardcoded `'default'` (desktop) and is meant to be
- * corrected by a `screen-resize` window event on mount. But this shell's `SidebarLayout` mounts
- * lazily — only once `requireAuth` resolves — and `ScreenObserver` dispatches its one-time
- * initial reading synchronously in its constructor, before that. By the time `SidebarLayout`
- * connects and starts listening, the initial dispatch has already happened and gone, and since
- * the viewport hasn't changed since, no later resize ever arrives to correct it — the sidebar
- * was permanently stuck at `default`, full-width, on every screen size (confirmed: state stayed
- * `'default'` on a 390px-wide viewport with no further events firing). `ScreenObserver` below
- * still drives every *later* resize correctly, once the shell is listening — only the first
- * paint needs this synchronous starting point, computed independently of that race.
- */
-function initialSidebarState(): 'default' | 'slim' | 'mobile' {
-  const [small, medium] = BREAKPOINTS;
-  const width = window.innerWidth;
-  return width < small ? 'mobile' : width < medium ? 'slim' : 'default';
-}
 
 const ORDERS_READ = NAV_ITEMS.find((n) => n.path === '/orders')?.permission;
 
@@ -116,10 +98,11 @@ export function mountAppShell(root: HTMLElement) {
       {
         render: () => (
           <SidebarLayout
-            state={initialSidebarState()}
             config={{
               type: 'sidebar',
               title: 'Orders Reference',
+              // A bar at the bottom of the screen on a phone, as a mobile app has — both screens and the menu.
+              mobileBar: true,
               main: NAV_ITEMS.map((n) => ({
                 type: 'link', label: n.label, icon: n.icon, lib: n.lib, href: base.slice(0, -1) + n.path,
                 // A section stays the current item on its own deeper screens (an order under Orders); the root

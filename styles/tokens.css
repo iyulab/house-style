@@ -187,6 +187,9 @@
   --app-sidebar-active-bg:       var(--hs-accent-soft);
   --app-sidebar-active-fg:       var(--hs-accent-ink);
   --app-sidebar-group-active-fg: var(--hs-accent-ink);
+  /* The bottom bar on a phone stands on the page's surface in every palette, so it does not follow the sidebar's roles */
+  --app-mobile-bar-active-bg:    var(--hs-accent-soft);
+  --app-mobile-bar-active-fg:    var(--hs-accent-ink);
 
   /* The current tab — its text and its 2px bar */
   --hs-tab-current-color: var(--hs-accent-ink);
@@ -376,6 +379,8 @@
   --app-sidebar-active-bg:       var(--u-bg-color-active);
   --app-sidebar-active-fg:       var(--u-txt-color);
   --app-sidebar-group-active-fg: var(--u-txt-color);
+  --app-mobile-bar-active-bg:    var(--u-bg-color-active);
+  --app-mobile-bar-active-fg:    var(--u-txt-color);
   --hs-tab-current-color: var(--u-txt-color);
 }
 

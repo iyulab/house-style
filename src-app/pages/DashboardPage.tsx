@@ -81,14 +81,14 @@ export default function DashboardPage() {
           : (
             <table className="hs-table hs-table--compact">
               <thead>
-                <tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Placed</th><th scope="col" className="hs-num">Total</th></tr>
+                <tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col" className="app-wide">Placed</th><th scope="col" className="hs-num">Total</th></tr>
               </thead>
               <tbody>
                 {pendingOrders.slice(0, 5).map((o) => (
                   <tr key={o.Id}>
-                    <td><RouteLink className="hs-id" href={`${APP}/orders/${o.Id}`}>{o.Id}</RouteLink></td>
+                    <td className="hs-nowrap"><RouteLink className="hs-id" href={`${APP}/orders/${o.Id}`}>{o.Id}</RouteLink></td>
                     <td>{o.Customer}</td>
-                    <td className="hs-nowrap">{o.CreatedAt.slice(0, 10)}</td>
+                    <td className="hs-nowrap app-wide">{o.CreatedAt.slice(0, 10)}</td>
                     <td className="hs-num">{won(o.Total)}</td>
                   </tr>
                 ))}

@@ -62,12 +62,13 @@ app.load({
     type: 'sidebar',
     breakpoints: [768, 1024],
     title: 'House Style',
+    mobileBar: true,
 
     // Every item is a link to a real route now — `selected` (current-route
     // highlight) comes for free from SidebarLayout's own URLPattern matching,
     // no extra wiring needed.
     main: [
-      { type: 'link', label: 'Start here', icon: 'home', lib: 'house', styles: navLinkStyles, href: base },
+      { type: 'link', label: 'Start here', icon: 'home', lib: 'house', styles: navLinkStyles, href: base, mobileBar: { label: 'Start' } },
       // Three tiers, the order design-system docs are read in — foundations, then patterns built
       // from them, then whole screens. The same `TIERS` list drives the landing page's map.
       ...TIERS.map(tier => ({
@@ -75,6 +76,8 @@ app.load({
         title: tier,
         items: CATEGORIES.filter(c => c.tier === tier).map(c => ({
           type: 'link' as const, label: c.label, icon: c.icon, lib: 'house', styles: navLinkStyles, href: `${base}${c.path}`,
+          // The pages a reader comes back to, under one-word names — the bottom bar on a phone.
+          mobileBar: c.bar ? { label: c.bar } : undefined,
         })),
       })),
       // `type: 'group'` (collapsible sub-nav) is a real `SidebarItem` variant this guide's

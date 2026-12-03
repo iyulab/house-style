@@ -131,12 +131,40 @@ export class LayoutSection extends LitElement {
       <u-group-box level="2" title="Screen size — when the sidebar becomes a drawer">
         <p>
           The shell measures its own width and names three sizes. Below <code>768px</code> it is
-          <code>small</code>: the sidebar is hidden and the mobile header opens it as a drawer. From
+          <code>small</code>: the sidebar is hidden and opens as a drawer — from the mobile header, or from the bottom bar if the
+          application has one. From
           <code>768px</code> to just under <code>1024px</code> it is <code>medium</code>: the sidebar
           is slim, and opening it shows it as a modal over the page. From <code>1024px</code> up it is
           <code>large</code>: the sidebar is full, or slim after the collapse toggle. Those two
           numbers are the defaults of <code>layout.breakpoints</code>; set the pair
           (<code>[768, 1024]</code>) in the layout config to move them.
+        </p>
+      </u-group-box>
+
+      <u-group-box level="2" title="On a phone — the bottom bar">
+        <p>
+          Set <code>mobileBar: true</code> in the layout when people do real work in the application on a phone. The
+          shell then draws a few links of the menu and a «Menu» button that opens everything else between the header
+          and the bar — narrow this page to see it. An application that is only looked up from a phone now and then
+          does without it. What is left to decide is two things.
+        </p>
+        <ul>
+          <li>
+            <strong>Which screens stand there.</strong> Choose the two to four a person opens many times a day on a
+            phone — not the first four of a menu that was ordered for the desk. Set
+            <code>mobileBar: true</code> on those links, and <code>mobileBar: { label: 'Orders' }</code> where the menu
+            name is longer than a word. A link inside a folding group has no icon of its own: give it one there too
+            (<code>{ label, icon, lib }</code>).
+          </li>
+          <li>
+            <strong>Whether a count stands on one.</strong> A count asks for action; on the bar it is in sight all day.
+            Keep it to the one or two screens where work waits for this person.
+          </li>
+        </ul>
+        <p>
+          The bar holds places to go, never actions: «New order» belongs to the page. It takes its own row, so a
+          sticky action bar and the last line of a list stay above it. A screen that should have the whole display
+          asks for it with <code>metadata: { shell: 'hidden' }</code>.
         </p>
       </u-group-box>
 
