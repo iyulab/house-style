@@ -118,3 +118,13 @@ test('the sticky head and totals variants keep their rows and borders in view', 
   assert.equal(rule(patterns, '.hs-table--sticky-foot tfoot :is(td, th)')?.get('background'), 'var(--u-bg-color-raised)',
     'rows pass under the totals — their cells need an opaque surface');
 });
+
+test('the floating main action and the header button it replaces never show together', () => {
+  const at = patterns.indexOf('@media (max-width: 767.98px)');
+  assert.ok(at > 0, 'patterns.css has the phone block');
+  assert.equal(rule(patterns.slice(0, at), '.hs-fab')?.get('display'), 'none');
+  const phone = patterns.slice(patterns.indexOf('{', at) + 1);
+  assert.equal(rule(phone, '.hs-wide-only')?.get('display'), 'none');
+  assert.equal(rule(phone, '.hs-fab')?.get('display'), 'flex');
+  assert.equal(rule(phone, '.hs-fab')?.get('position'), 'sticky');
+});

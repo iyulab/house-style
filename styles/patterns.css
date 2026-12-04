@@ -49,6 +49,29 @@
 
 @layer iyu.house {
 
+/* ── The main action on a phone ────────────────────────────────────────── */
+/* Below the shell's `small` width the page header scrolls away: the same action floats (`.hs-fab`, last in the page's
+   content) and the header's own button steps aside (`.hs-wide-only`). Sticky, not fixed — it keeps clear of the shell's
+   bottom bar without knowing its height, and rests under the last row instead of covering it. */
+.hs-fab { display: none; }
+@media (max-width: 767.98px) {
+  .hs-wide-only { display: none; }
+  .hs-fab {
+    display: flex;
+    position: sticky;
+    inset-block-end: 16px;
+    z-index: calc(var(--u-layer-floating, 1000) - 1);
+    align-self: flex-end;
+    inline-size: fit-content;
+    margin-inline-start: auto;
+    border-radius: 999px;
+    box-shadow: var(--u-shadow-lg);
+  }
+}
+@media print {
+  .hs-fab { display: none; }
+}
+
 /* ── Page ──────────────────────────────────────────────────────────────── */
 .hs-page {
   display: flex;

@@ -166,6 +166,36 @@ export class LayoutSection extends LitElement {
           sticky action bar and the last line of a list stay above it. A screen that should have the whole display
           asks for it with <code>metadata: { shell: 'hidden' }</code>.
         </p>
+        <p>
+          Something the whole application offers from every screen — notifications, search — goes in the phone header:
+          put it in the layout's <code>mobile-actions</code> slot (<code>@iyulab/modern-app</code> 0.66.0 and later).
+        </p>
+      </u-group-box>
+
+      <u-group-box level="2" title="On a phone — the screen's main action floats">
+        <p>
+          On a desk the main action stands in the page header. On a phone the header scrolls away with the first rows, so
+          the same action floats above the end corner instead. The header itself is not pinned: it would take its height
+          from the list for as long as the list is open.
+        </p>
+        <pre tabindex="0"><code>&lt;u-page-header title="Orders"&gt;
+  &lt;u-button slot="actions" class="hs-wide-only" color="primary"&gt;New order&lt;/u-button&gt;
+&lt;/u-page-header&gt;
+… the list …
+&lt;u-button class="hs-fab" rounded color="primary"&gt;New order&lt;/u-button&gt;</code></pre>
+        <ul>
+          <li>
+            <strong>Put <code>hs-fab</code> last in the page's content.</strong> It is drawn below 768px only, stays above
+            the bottom bar while the content scrolls, and comes to rest under the last row, so it never covers it.
+            <code>hs-wide-only</code> on the header's button leaves one of the two at any width.
+          </li>
+          <li>
+            <strong>One per screen, with its words.</strong> An icon alone leaves people guessing what a plus adds.
+          </li>
+          <li>
+            <strong>Not on a form.</strong> Save and Cancel belong to the form's own <code>u-action-bar</code>.
+          </li>
+        </ul>
       </u-group-box>
 
       <u-group-box level="2" title="Not yet decided">

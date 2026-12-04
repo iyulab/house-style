@@ -18,6 +18,8 @@ import { Locale } from '@iyulab/components/dist/utilities/Locale.js';
 
 import './data-patterns/ListScreenDemo.js';
 import './data-patterns/SearchScreenDemo.js';
+import './data-patterns/StatusChipsDemo.js';
+import './data-patterns/KpiMonthDemo.js';
 import './data-patterns/CrossPageSelectionDemo.js';
 import './data-patterns/MasterDetailDemo.js';
 import './data-patterns/FilterEmptyStateDemo.js';
@@ -26,6 +28,8 @@ import './data-patterns/SheetDemo.js';
 import '../internals/DemoSource.js';
 import listScreenSrc from './data-patterns/ListScreenDemo.ts?raw';
 import searchScreenSrc from './data-patterns/SearchScreenDemo.ts?raw';
+import statusChipsSrc from './data-patterns/StatusChipsDemo.ts?raw';
+import kpiMonthSrc from './data-patterns/KpiMonthDemo.ts?raw';
 import crossPageSrc from './data-patterns/CrossPageSelectionDemo.ts?raw';
 import masterDetailSrc from './data-patterns/MasterDetailDemo.ts?raw';
 import filterEmptySrc from './data-patterns/FilterEmptyStateDemo.ts?raw';
@@ -176,6 +180,36 @@ export class DataPatternsSection extends LitElement {
           </p>
         </u-group-box>
 
+        <u-group-box level="2" title="Monthly KPI screen — a month bar, and a picture beside the figure">
+          <p>
+            <strong>The month bar</strong> is three buttons and a name, not a date picker: people step one month at a
+            time. Each arrow says which month it opens, the name in the middle is announced when it changes, and «This
+            month» is always there as the way back.
+          </p>
+          <p>
+            <strong>The picture goes in the tile's <code>visual</code> slot</strong> and repeats what the figure and its
+            caption already say, so it is <code>aria-hidden</code>. Which picture follows from the question:
+          </p>
+          <ul>
+            <li>
+              <strong>How did it move?</strong> A line of twelve months, <code>uw-chart</code> from
+              <code>@iyulab/u-widgets/charts</code> at 96 × 32 px with its axes, points and tooltip switched off. Pass a
+              month without a figure as <code>null</code>: it stays a gap in its own place.
+            </li>
+            <li>
+              <strong>How far from the start to the target?</strong> <code>u-progress-bar</code> with the starting value
+              as <code>min</code> and the target as <code>max</code> — a bar from zero would hide the part that was already
+              there.
+            </li>
+            <li>
+              <strong>How much of the whole is done?</strong> <code>u-progress-ring</code> at 40 px
+              (<code>--progress-ring-size</code>).
+            </li>
+          </ul>
+          <house-data-patterns-kpi-month></house-data-patterns-kpi-month>
+          <house-demo-source label="KpiMonthDemo.ts" .source=${kpiMonthSrc}></house-demo-source>
+        </u-group-box>
+
         <u-group-box level="2" title="List screen — one source, the view that shows it, and slots">
           <p>
             <code>u-list-page</code> from <code>@iyulab/enterprise</code> is the list skeleton: it binds one data
@@ -293,6 +327,38 @@ export class DataPatternsSection extends LitElement {
           </p>
           <house-data-patterns-search-screen></house-data-patterns-search-screen>
           <house-demo-source label="SearchScreenDemo.ts" .source=${searchScreenSrc}></house-demo-source>
+        </u-group-box>
+
+        <u-group-box level="2" title="Status chips — press one, the list follows">
+          <p>
+            When a list has four to six statuses and people mostly ask «which of these», put the statuses out as chips
+            with their counts. Pressing one filters at once, so there is no Search button. A screen with several criteria
+            that go to the server together keeps the criteria form above.
+          </p>
+          <ul>
+            <li>
+              <strong>A count ignores the status and obeys every other criterion.</strong> It says how many rows you get
+              when you press that chip. Counted over the filtered rows, every other chip would read 0.
+            </li>
+            <li>
+              <strong>«All» clears the status only.</strong> Pressing the chosen chip again does the same. A Reset button,
+              if the screen has one, returns every criterion to where it started, status included.
+            </li>
+            <li>
+              <strong>The chips stay on one line and scroll sideways</strong> on a phone. Wrapped, they push the first rows
+              off the screen.
+            </li>
+            <li>
+              <strong>They are toggle buttons in a named group</strong> — <code>u-chip selectable</code> says
+              <code>aria-pressed</code>, and the group's <code>aria-label</code> says what is being chosen.
+            </li>
+          </ul>
+          <p>
+            Narrow this page to a phone's width to see the last piece: the screen's main action as a floating button. The
+            Layout page says when.
+          </p>
+          <house-data-patterns-status-chips></house-data-patterns-status-chips>
+          <house-demo-source label="StatusChipsDemo.ts" .source=${statusChipsSrc}></house-demo-source>
         </u-group-box>
 
         <u-group-box level="2" title="Cross-page selection — the bulk-action count isn't what's checked">

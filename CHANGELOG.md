@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **The main action on a phone.** `.hs-fab` floats a screen's main action above the end corner below 768px, clear of the
+  shell's bottom bar and resting under the last row; `.hs-wide-only` makes the page header's own button step aside there.
+- The guide has recipes for status chips with counts, a month bar, and the small pictures of a KPI tile (a twelve-month
+  line, a bar from the starting value to the target, a ring).
+
 ## [0.17.0] - 2026-12-04
 
 ### Added
