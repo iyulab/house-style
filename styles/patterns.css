@@ -216,7 +216,7 @@ tr[aria-selected='true'] .hs-row-actions {
   width: fit-content;
   font-size: var(--u-text-body-size);
   font-weight: 600;
-  color: var(--u-primary-color);
+  color: var(--u-primary-color-strong);
 }
 .hs-note > summary:focus-visible {
   outline: 2px solid var(--u-focus-ring-color, var(--u-primary-color));

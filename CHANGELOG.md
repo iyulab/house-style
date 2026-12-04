@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- **The summary of `.hs-note` is readable in the dark theme.** It used the colour the theme makes for surfaces; it now
+  uses the text step of the same role (`--u-primary-color-strong`).
+
 ## [0.18.0] - 2026-12-04
 
 ### Added
