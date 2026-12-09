@@ -118,6 +118,9 @@
   --u-link-txt-color:      var(--hs-accent-ink);
   --u-focus-ring-color:    var(--hs-accent-fill);
   --u-selection-color:     var(--hs-accent-fill);
+  /* «Now» — the stretch of a schedule that is under way, the line of the present moment. Its own role: not the
+     accent (what can be pressed) and not a status (what is wrong). It follows the accent unless a product sets it. */
+  --hs-now-color:          var(--hs-accent);
   --u-selection-txt-color: var(--hs-accent-contrast);   /* the check drawn on that fill */
 
   /* Chart series — eight, in order (slot one first, never cycled). Slot one is the accent and slot two the

@@ -148,3 +148,8 @@ test('a sum row writes each operator before its figure, and drops them when the 
   assert.equal(rule(phone, '.hs-sum-row > div[data-op]::before')?.get('display'), 'none');
   assert.equal(rule(phone, '.hs-sum-row > div:last-child')?.get('grid-column'), '1 / -1');
 });
+
+test('time lanes draw what is under way in the «now» role, which follows the accent', () => {
+  assert.equal(rule(components, 'd-time-lanes')?.get('--d-lanes-now-color'), 'var(--hs-now-color)');
+  assert.match(read('tokens.css'), /--hs-now-color:\s*var\(--hs-accent\);/);
+});

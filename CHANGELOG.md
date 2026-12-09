@@ -12,6 +12,8 @@
   `=`) writes the sign before a cell, the last cell is the answer, and `data-tone` colours a figure. It folds to two
   columns below 768px. `--hs-sum-count` sets the number of cells (5). Its figures read a new house step,
   `--hs-text-figure-size` (title + 2: 20px) — a figure among others in a row, between a title and a headline figure.
+- **A colour for «now».** `--hs-now-color` is the role of what is under way on a schedule — it follows the accent unless
+  a product sets it — and `d-time-lanes` of `@iyulab/dimension-timeline` draws its `now` tone with it.
 - **A wider side for the two-column detail.** `.hs-detail__cols--wide-side` makes the side 372px for a side that is
   worked in (a record with its own field); `.hs-detail__stack` stacks several surfaces in either column. Without the
   modifier the side stays 340px.

@@ -328,6 +328,11 @@ flex-table.hs-compact,
   --ft-row-height: var(--hs-row-compact);
 }
 
+/* ── Time lanes (`@iyulab/dimension-timeline`) — the stretch under way takes the «now» role; what is finished stays ink. ── */
+d-time-lanes {
+  --d-lanes-now-color: var(--hs-now-color);
+}
+
 /* ── Page header (`@iyulab/modern-app`) — eyebrow · 22px title · one-line description ── */
 u-page-header::part(eyebrow) {
   font-size: var(--u-text-label-size);
