@@ -348,7 +348,7 @@ tr[aria-selected='true'] .hs-row-actions {
 .hs-verdict[data-tone='success'] { --hs-verdict-tone: var(--u-success-color-strong); --hs-verdict-surface: var(--hs-success-surface); --hs-verdict-edge: var(--hs-success-edge); }
 .hs-verdict[data-tone='warning'] { --hs-verdict-tone: var(--u-warning-color-strong); --hs-verdict-surface: var(--hs-warning-surface); --hs-verdict-edge: var(--hs-warning-edge); }
 .hs-verdict[data-tone='danger'] { --hs-verdict-tone: var(--u-danger-color-strong); --hs-verdict-surface: var(--hs-danger-surface); --hs-verdict-edge: var(--hs-danger-edge); }
-.hs-verdict[data-tone='pending'] { --hs-verdict-tone: var(--u-border-color-strong); border-style: dashed; }
+.hs-verdict[data-tone='pending'] { --hs-verdict-tone: var(--u-border-color-strong); --hs-verdict-edge: var(--u-border-color-strong); border-style: dashed; }
 .hs-verdict__title {
   margin: 0;
   font-size: var(--hs-text-signal-size, 64px);
