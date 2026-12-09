@@ -35,6 +35,8 @@ const CONTROLS = {
 const SIZES = ['sm', 'md', 'lg'];
 const DENSITIES = [12, 14, 16, 18];
 const DEFAULT = { density: 14, heights: { sm: 32, md: 36, lg: 40 } };
+// The named density tiers (`hs-density` on any element) — each a whole ladder, one step down or a finger's worth up.
+const TIERS = { compact: { sm: 28, md: 32, lg: 36 }, touch: { sm: 44, md: 48, lg: 56 } };
 const LEVEL = 0.5; // px — a field and a button of the same step are level within this
 
 const { preview } = await import('vite');
@@ -65,7 +67,8 @@ try {
       const out = {};
       for (const density of densities) {
         const host = document.createElement('div');
-        host.style.cssText = `--u-density: ${density}px; position: absolute; left: 0; top: 0; display: flex; align-items: flex-start; gap: 8px;`;
+        host.style.cssText = `${typeof density === 'number' ? `--u-density: ${density}px; ` : ''}position: absolute; left: 0; top: 0; display: flex; align-items: flex-start; gap: 8px;`;
+        if (typeof density === 'string') host.setAttribute('hs-density', density);
         const els = [];
         for (const tag of Object.keys(controls)) {
           for (const size of sizes) {
@@ -91,27 +94,28 @@ try {
       }
       return { out };
     },
-    { controls: CONTROLS, sizes: SIZES, densities: DENSITIES },
+    { controls: CONTROLS, sizes: SIZES, densities: [...DENSITIES, ...Object.keys(TIERS)] },
   );
 
   if (result.missing) failures.push(`not defined on the guide page: ${result.missing.join(', ')}`);
   for (const [density, byTag] of Object.entries(result.out ?? {})) {
+    const at = /^\d+$/.test(density) ? `${density}px` : `hs-density="${density}"`;
     for (const [tag, steps] of Object.entries(byTag)) {
       for (const size of SIZES) {
         measured++;
         const { height, font } = steps[size];
-        if (font == null) failures.push(`${density}px ${tag}[size=${size}]: no [part~="${CONTROLS[tag].part}"] to read the font from`);
-        if (!(height > 0)) failures.push(`${density}px ${tag}[size=${size}]: no height`);
+        if (font == null) failures.push(`${at} ${tag}[size=${size}]: no [part~="${CONTROLS[tag].part}"] to read the font from`);
+        if (!(height > 0)) failures.push(`${at} ${tag}[size=${size}]: no height`);
       }
       for (let i = 1; i < SIZES.length; i++) {
         const lo = steps[SIZES[i - 1]];
         const hi = steps[SIZES[i]];
         const pair = `${SIZES[i - 1]} → ${SIZES[i]}`;
         if (lo.font != null && hi.font != null && hi.font < lo.font) {
-          failures.push(`${density}px ${tag}: font shrinks ${pair} (${lo.font} → ${hi.font}px)`);
+          failures.push(`${at} ${tag}: font shrinks ${pair} (${lo.font} → ${hi.font}px)`);
         }
         if (CONTROLS[tag].line && !(hi.height > lo.height)) {
-          failures.push(`${density}px ${tag}: height does not grow ${pair} (${lo.height} → ${hi.height}px)`);
+          failures.push(`${at} ${tag}: height does not grow ${pair} (${lo.height} → ${hi.height}px)`);
         }
       }
     }
@@ -121,9 +125,15 @@ try {
         if (!line || tag === 'u-button') continue;
         const h = byTag[tag][size].height;
         if (Math.abs(h - button) > LEVEL) {
-          failures.push(`${density}px ${tag}[size=${size}] is ${h}px, the button of the same step ${button}px`);
+          failures.push(`${at} ${tag}[size=${size}] is ${h}px, the button of the same step ${button}px`);
         }
       }
+    }
+  }
+  for (const [tier, heights] of Object.entries(TIERS)) {
+    for (const size of SIZES) {
+      const h = Math.round((result.out?.[tier]?.['u-button']?.[size]?.height ?? 0) * 100) / 100;
+      if (h !== heights[size]) failures.push(`hs-density="${tier}": u-button[size=${size}] is ${h}px, the tier says ${heights[size]}px`);
     }
   }
   const atDefault = result.out?.[DEFAULT.density]?.['u-button'];
@@ -146,4 +156,4 @@ if (failures.length) {
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log(`✓ Ladder check: ${Object.keys(CONTROLS).length} controls × ${SIZES.length} sizes × ${DENSITIES.length} densities (${measured} measured) — taller each step, text never smaller, fields level with buttons`);
+console.log(`✓ Ladder check: ${Object.keys(CONTROLS).length} controls × ${SIZES.length} sizes × ${DENSITIES.length} densities and ${Object.keys(TIERS).length} named tiers (${measured} measured) — taller each step, text never smaller, fields level with buttons`);

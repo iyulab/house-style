@@ -136,6 +136,58 @@ u-button[appearance='link'] {
   --u-field-padding-block: calc(8.5em / 14);   /* 14px: 21 + 17 + 2 = 40 */
 }
 
+/* ── Density tiers — `hs-density` on any element sets the whole ladder for what is inside it.
+ *    `compact` (28 / 32 / 36, rows 36): a work surface dense with controls — a checklist's inline buttons, a toolbar
+ *    over a grid. The text keeps its size; the step is the padding. `touch` (44 / 48 / 56, rows 60): a screen worked
+ *    with a finger or a glove — the control text grows to 16px with it. Without the attribute nothing changes. ── */
+[hs-density='compact'] {
+  --u-field-padding-block: calc(4.5em / 14);   /* 14px: 21 + 9 + 2 = 32 */
+  --u-field-padding-inline: calc(10em / 14);
+  --hs-row: 36px;
+  --hs-row-compact: 32px;
+}
+[hs-density='compact'] u-button[size='sm'] {
+  --btn-padding-block: calc(4em / 12);      /* 12px: 18 + 8 + 2 = 28 */
+  --btn-padding-inline: calc(8em / 12);
+}
+[hs-density='compact'] u-button[size='md'] {
+  --btn-padding-block: calc(4.5em / 14);    /* 14px: 21 + 9 + 2 = 32 */
+  --btn-padding-inline: calc(12em / 14);
+}
+[hs-density='compact'] u-button[size='lg'] {
+  --btn-padding-block: calc(6.5em / 14);    /* 14px: 21 + 13 + 2 = 36 */
+  --btn-padding-inline: calc(14em / 14);
+}
+[hs-density='compact'] :is(u-input, u-select, u-textarea, u-date-picker, u-date-range-picker)[size='sm'] {
+  --u-field-padding-block: calc(4em / 12);     /* 12px: 18 + 8 + 2 = 28 */
+}
+[hs-density='compact'] :is(u-input, u-select, u-textarea, u-date-picker, u-date-range-picker)[size='lg'] {
+  --u-field-padding-block: calc(6.5em / 14);   /* 14px: 21 + 13 + 2 = 36 */
+}
+
+[hs-density='touch'] {
+  --u-density: 16px;
+  --u-target-size: 44px;
+  --u-field-padding-block: calc(11em / 16);    /* 16px: 24 + 22 + 2 = 48 */
+  --hs-row: 60px;
+  --hs-row-compact: 52px;
+}
+[hs-density='touch'] u-button[size='sm'] {
+  --btn-padding-block: 0.78125em;           /* 13.71px (the density's sm): 20.57 + 21.43 + 2 = 44 */
+}
+[hs-density='touch'] u-button[size='md'] {
+  --btn-padding-block: calc(11em / 16);     /* 16px: 24 + 22 + 2 = 48 */
+}
+[hs-density='touch'] u-button[size='lg'] {
+  --btn-padding-block: calc(15em / 16);     /* 16px: 24 + 30 + 2 = 56 */
+}
+[hs-density='touch'] :is(u-input, u-select, u-textarea, u-date-picker, u-date-range-picker)[size='sm'] {
+  --u-field-padding-block: 0.78125em;
+}
+[hs-density='touch'] :is(u-input, u-select, u-textarea, u-date-picker, u-date-range-picker)[size='lg'] {
+  --u-field-padding-block: calc(15em / 16);
+}
+
 /* ── Tag — 22px pills (12px text · 1px block padding · hairline) to sit inside 44px rows.
  *    A status label is the default `soft` appearance (tint, no outline) with `dot`. ── */
 u-tag {

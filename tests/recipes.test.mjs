@@ -153,3 +153,14 @@ test('time lanes draw what is under way in the «now» role, which follows the a
   assert.equal(rule(components, 'd-time-lanes')?.get('--d-lanes-now-color'), 'var(--hs-now-color)');
   assert.match(read('tokens.css'), /--hs-now-color:\s*var\(--hs-accent\);/);
 });
+
+test('a density tier is scoped to the element that asks for it, and moves the rows with the controls', () => {
+  const compact = rule(components, "[hs-density='compact']");
+  assert.equal(compact?.get('--hs-row'), '36px');
+  assert.equal(compact?.has('--u-density'), false, 'compact keeps the text size — the step is the padding');
+  const touch = rule(components, "[hs-density='touch']");
+  assert.equal(touch?.get('--u-density'), '16px');
+  assert.equal(touch?.get('--u-target-size'), '44px');
+  assert.equal(touch?.get('--hs-row'), '60px');
+  assert.doesNotMatch(read('tokens.css'), /hs-density/, 'the root ladder is not touched');
+});

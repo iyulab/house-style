@@ -76,6 +76,18 @@ export class LayoutSection extends LitElement {
           until a consumer sets it. It is a switch you turn on for a screen or an app, not a scale
           the design system has already chosen.
         </p>
+        <p>
+          The house names two steps of it. <code>hs-density="compact"</code> on any element puts the controls inside
+          one step down — buttons and fields 28 / 32 / 36, table rows 36 — and keeps the text at its size: the inline
+          buttons of a checklist, a toolbar over a grid. <code>hs-density="touch"</code> is for a screen worked with a
+          finger: 44 / 48 / 56, control text at 16px, rows at 60. Each is scoped to the element that asks for it, so one
+          panel can be compact on an otherwise ordinary page.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+          <span hs-density="compact"><u-button size="sm" appearance="outlined">Compact</u-button> <u-button appearance="outlined">Compact</u-button></span>
+          <span><u-button size="sm" appearance="outlined">Default</u-button> <u-button appearance="outlined">Default</u-button></span>
+          <span hs-density="touch"><u-button size="sm" appearance="outlined">Touch</u-button> <u-button appearance="outlined">Touch</u-button></span>
+        </div>
       </u-group-box>
 
       <u-group-box level="2" title="Touch — a floor the theme turns on">
@@ -200,9 +212,8 @@ export class LayoutSection extends LitElement {
 
       <u-group-box level="2" title="Not yet decided">
         <p>
-          Density is only half-answered: <code>--u-density</code> moves type and control heights,
-          but table row height, form row spacing and a named "compact" variant are not on any axis
-          yet. Set the token where it helps; don't expect it to retune a whole screen.
+          Density is mostly answered: <code>--u-density</code> moves type and control heights, and the named tiers
+          (<code>hs-density</code>) move controls and table rows together. Form row spacing is not on the axis yet.
         </p>
       </u-group-box>
     `;
