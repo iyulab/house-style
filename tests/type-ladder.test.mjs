@@ -47,6 +47,10 @@ test('the house steps sit on the ladder: dense 13 between body and label, hero 2
   assert.equal(px('--hs-text-figure-size'), 20);
 });
 
+test('the signal step is 64 on the house ladder (display 24 + 40)', () => {
+  assert.equal(px('--hs-text-signal-size'), 64);
+});
+
 for (const file of ['patterns.css', 'marks.css', 'components.css']) {
   test(`${file}: text reads a ladder step, and its fallback equals the house value`, () => {
     const offenders = [];

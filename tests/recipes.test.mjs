@@ -164,3 +164,16 @@ test('a density tier is scoped to the element that asks for it, and moves the ro
   assert.equal(touch?.get('--hs-row'), '60px');
   assert.doesNotMatch(read('tokens.css'), /hs-density/, 'the root ladder is not touched');
 });
+
+test('a verdict takes its face, edge and stripe from one role, and says it without colour alone', () => {
+  const tokens = read('tokens.css');
+  for (const role of ['info', 'success', 'warning', 'danger']) {
+    assert.match(tokens, new RegExp(`--hs-${role}-surface:\\s*color-mix\\([^;]*--u-${role}-color-weakest`));
+    const toned = rule(patterns, `.hs-verdict[data-tone='${role}']`);
+    assert.equal(toned?.get('--hs-verdict-surface'), `var(--hs-${role}-surface)`);
+    assert.equal(toned?.get('--hs-verdict-tone'), `var(--u-${role}-color-strong)`, 'text on the face is the strong step');
+  }
+  assert.equal(rule(patterns, '.hs-verdict::before')?.get('background'), 'var(--hs-verdict-tone)');
+  assert.equal(rule(patterns, ".hs-verdict[data-tone='pending']")?.get('border-style'), 'dashed');
+  assert.equal(rule(patterns, '.hs-verdict__title')?.get('font-size'), 'var(--hs-text-signal-size, 64px)');
+});

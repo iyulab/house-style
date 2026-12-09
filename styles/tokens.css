@@ -121,6 +121,17 @@
   /* «Now» — the stretch of a schedule that is under way, the line of the present moment. Its own role: not the
      accent (what can be pressed) and not a status (what is wrong). It follows the accent unless a product sets it. */
   --hs-now-color:          var(--hs-accent);
+
+  /* Status colours as a surface — a whole face in the role (a verdict, a slot that is over). `surface` is the face,
+     `edge` its hairline; text on it stays the role's strong step. */
+  --hs-info-surface: color-mix(in oklab, var(--u-info-color-weakest) 55%, var(--u-panel-bg-color));
+  --hs-info-edge:    color-mix(in oklab, var(--u-info-color) 35%, var(--u-border-color));
+  --hs-success-surface: color-mix(in oklab, var(--u-success-color-weakest) 55%, var(--u-panel-bg-color));
+  --hs-success-edge:    color-mix(in oklab, var(--u-success-color) 35%, var(--u-border-color));
+  --hs-warning-surface: color-mix(in oklab, var(--u-warning-color-weakest) 55%, var(--u-panel-bg-color));
+  --hs-warning-edge:    color-mix(in oklab, var(--u-warning-color) 35%, var(--u-border-color));
+  --hs-danger-surface: color-mix(in oklab, var(--u-danger-color-weakest) 55%, var(--u-panel-bg-color));
+  --hs-danger-edge:    color-mix(in oklab, var(--u-danger-color) 35%, var(--u-border-color));
   --u-selection-txt-color: var(--hs-accent-contrast);   /* the check drawn on that fill */
 
   /* Chart series — eight, in order (slot one first, never cycled). Slot one is the accent and slot two the
@@ -552,6 +563,8 @@
   --hs-text-dense-size: calc((var(--u-text-body-size) + var(--u-text-label-size)) / 2);
   --hs-text-hero-size:  calc(var(--u-text-display-size) + 4px);
   --hs-text-figure-size: calc(var(--u-text-title-size) + 2px);
+  /* The signal step — one word read at arm's length (a scan verdict): 64px on the house ladder. */
+  --hs-text-signal-size: calc(var(--u-text-display-size) + 40px);
 
   /* Spread tracking — for a heading set letter by letter, such as the title across the top of a sheet. Not for running
      text: Korean takes no positive tracking there. */
@@ -605,6 +618,7 @@
   --hs-text-dense-size: calc((var(--u-text-body-size) + var(--u-text-label-size)) / 2);
   --hs-text-hero-size:  calc(var(--u-text-display-size) + 8px);
   --hs-text-figure-size: calc(var(--u-text-title-size) + 2px);
+  --hs-text-signal-size: calc(var(--u-text-display-size) + 32px);
 
   --u-space-3xs:  4px;
   --u-space-2xs:  8px;

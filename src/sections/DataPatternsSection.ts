@@ -567,6 +567,23 @@ table.stylesheets = [sheet];</code></pre>
           <house-demo-source label="SheetDemo.ts" .source=${sheetSrc}></house-demo-source>
         </u-group-box>
 
+        <u-group-box level="2" title="A verdict — one answer on a whole face">
+          <p>
+            When a screen exists to answer one question — did the scan pass, is the lot on hold — the answer takes a
+            whole face. <code>.hs-verdict</code> with <code>data-tone</code> (<code>success</code> ·
+            <code>warning</code> · <code>danger</code> · <code>info</code> · <code>pending</code>) colours the face from
+            the role's surface step (<code>--hs-success-surface</code> and its <code>--hs-success-edge</code>), an edge
+            stripe repeats it for a reader who does not see the colour, and <code>.hs-verdict__title</code> is the one
+            word at the signal step (<code>--hs-text-signal-size</code>, 64px). Everything else on the face stays
+            ordinary text.
+          </p>
+          <div style="display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr))">
+            <section class="hs-verdict" data-tone="success"><h3 class="hs-verdict__title">Pass</h3><p>LOT-2291 · 380 pcs · line 2</p></section>
+            <section class="hs-verdict" data-tone="danger"><h3 class="hs-verdict__title">Hold</h3><p>Wrong work order — this lot belongs to WO-1182</p></section>
+            <section class="hs-verdict" data-tone="pending"><h3 class="hs-verdict__title">Scan</h3><p>Nothing has been read yet</p></section>
+          </div>
+        </u-group-box>
+
         <u-group-box level="2" title="One record's page — panels, a sum row, a side that is worked in">
           <p>
             A record page that holds several things at once — a table, a label–value split, a list — sets each on a

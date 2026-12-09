@@ -16,6 +16,12 @@
   fields 28 / 32 / 36 instead of 32 / 36 / 40, table rows 36 — with the text at its size: a checklist's inline buttons, a
   toolbar over a grid. `hs-density="touch"` is a screen worked with a finger: 44 / 48 / 56, 16px control text, 60px rows.
   Without the attribute nothing changes.
+- **A verdict — one answer on a whole face.** `.hs-verdict` with `data-tone` (`success` · `warning` · `danger` · `info` ·
+  `pending`) for a screen that exists to answer one question: the face takes the role, an edge stripe repeats it without
+  colour alone, and `.hs-verdict__title` is the one word at the new signal step.
+- **Status colours as a surface, and a signal step for type.** `--hs-info-surface` · `--hs-success-surface` ·
+  `--hs-warning-surface` · `--hs-danger-surface`, each with an `-edge` hairline, for a whole face in a role;
+  `--hs-text-signal-size` (64px; 88px on the board scale) for one word read at arm's length.
 - **A colour for «now».** `--hs-now-color` is the role of what is under way on a schedule — it follows the accent unless
   a product sets it — and `d-time-lanes` of `@iyulab/dimension-timeline` draws its `now` tone with it.
 - **A wider side for the two-column detail.** `.hs-detail__cols--wide-side` makes the side 372px for a side that is

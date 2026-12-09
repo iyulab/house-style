@@ -320,6 +320,50 @@ tr[aria-selected='true'] .hs-row-actions {
   align-items: start;
 }
 
+/* ── Verdict — one answer on a whole face ────────────────────────────────────────────────────────
+   The result of a check, read before anything else on the screen: a scan that passed, a lot that is on hold. The face
+   takes the role (`data-tone`), an edge stripe carries it without colour alone, and `.hs-verdict__title` is the one
+   word at the signal step. `data-tone="pending"` is a dashed, uncoloured face — nothing has been judged yet. */
+.hs-verdict {
+  --hs-verdict-tone: var(--u-txt-color);
+  --hs-verdict-surface: var(--u-panel-bg-color);
+  --hs-verdict-edge: var(--u-border-color);
+  position: relative;
+  padding: var(--u-space-2xl, 28px) var(--u-space-3xl, 32px);
+  padding-inline-start: calc(var(--u-space-3xl, 32px) + 12px);
+  border: 1px solid var(--hs-verdict-edge);
+  border-radius: var(--u-radius-xl);
+  background: var(--hs-verdict-surface);
+  overflow: hidden;
+}
+.hs-verdict::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 12px;
+  background: var(--hs-verdict-tone);
+}
+.hs-verdict[data-tone='info'] { --hs-verdict-tone: var(--u-info-color-strong); --hs-verdict-surface: var(--hs-info-surface); --hs-verdict-edge: var(--hs-info-edge); }
+.hs-verdict[data-tone='success'] { --hs-verdict-tone: var(--u-success-color-strong); --hs-verdict-surface: var(--hs-success-surface); --hs-verdict-edge: var(--hs-success-edge); }
+.hs-verdict[data-tone='warning'] { --hs-verdict-tone: var(--u-warning-color-strong); --hs-verdict-surface: var(--hs-warning-surface); --hs-verdict-edge: var(--hs-warning-edge); }
+.hs-verdict[data-tone='danger'] { --hs-verdict-tone: var(--u-danger-color-strong); --hs-verdict-surface: var(--hs-danger-surface); --hs-verdict-edge: var(--hs-danger-edge); }
+.hs-verdict[data-tone='pending'] { --hs-verdict-tone: var(--u-border-color-strong); border-style: dashed; }
+.hs-verdict__title {
+  margin: 0;
+  font-size: var(--hs-text-signal-size, 64px);
+  line-height: 1.125;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--hs-verdict-tone);
+}
+.hs-verdict[data-tone='pending'] .hs-verdict__title { color: var(--u-txt-color-weak); }
+@media (max-width: 767px) {
+  .hs-verdict { padding: var(--u-space-lg, 16px); padding-inline-start: calc(var(--u-space-lg, 16px) + 8px); }
+  .hs-verdict::before { inline-size: 8px; }
+  .hs-verdict__title { font-size: var(--hs-text-hero-size, 28px); line-height: 1.286; }
+}
+
 /* ── Collapsible note — `<details class="hs-note">`: an accent summary line, the body one step quieter. For the
  *    explanation a screen can do without; the conclusion still goes in the title (callouts), not in here. ── */
 .hs-note {
