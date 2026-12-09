@@ -544,9 +544,11 @@
 
   /* House type steps beyond the shared ladder — derived from it, so a rescaled ladder (density, a product system)
      carries them along. Dense = the step between body and label (13 at 14/12): secondary lines, table headers,
-     breadcrumbs. Hero = a headline figure, display + 4 (28 at 24). */
+     breadcrumbs. Hero = a headline figure, display + 4 (28 at 24). Figure = a figure among others in a row, title + 2
+     (20 at 18). */
   --hs-text-dense-size: calc((var(--u-text-body-size) + var(--u-text-label-size)) / 2);
   --hs-text-hero-size:  calc(var(--u-text-display-size) + 4px);
+  --hs-text-figure-size: calc(var(--u-text-title-size) + 2px);
 
   /* Spread tracking — for a heading set letter by letter, such as the title across the top of a sheet. Not for running
      text: Korean takes no positive tracking there. */
@@ -599,6 +601,7 @@
   --u-text-overline-size: 22px;
   --hs-text-dense-size: calc((var(--u-text-body-size) + var(--u-text-label-size)) / 2);
   --hs-text-hero-size:  calc(var(--u-text-display-size) + 8px);
+  --hs-text-figure-size: calc(var(--u-text-title-size) + 2px);
 
   --u-space-3xs:  4px;
   --u-space-2xs:  8px;

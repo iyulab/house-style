@@ -567,6 +567,59 @@ table.stylesheets = [sheet];</code></pre>
           <house-demo-source label="SheetDemo.ts" .source=${sheetSrc}></house-demo-source>
         </u-group-box>
 
+        <u-group-box level="2" title="One record's page — panels, a sum row, a side that is worked in">
+          <p>
+            A record page that holds several things at once — a table, a label–value split, a list — sets each on a
+            <code>.hs-panel</code>: a flat surface whose content runs to its edges. <code>.hs-panel__head</code> carries
+            the title (a count goes in a <code>&lt;span&gt;</code> inside it) and one remark or link pushed to the end;
+            <code>.hs-panel__body</code> pads free content and <code>.hs-panel__split</code> sets columns side by side
+            with a hairline between them. A card (<code>u-group-box</code>) pads its body; a panel leaves the inset to
+            what is inside, so a table reaches the border.
+          </p>
+          <div class="hs-panel">
+            <div class="hs-panel__head"><h3>Items<span>2</span></h3><span data-tone="warning">1 to check</span></div>
+            <table class="hs-table hs-table--compact">
+              <thead><tr><th>Item</th><th class="hs-num">Qty</th><th class="hs-num">Amount</th></tr></thead>
+              <tbody>
+                <tr><td>Desk calendar</td><td class="hs-num">380</td><td class="hs-num">1,751,040</td></tr>
+                <tr><td>Delivery</td><td class="hs-num">2</td><td class="hs-num">0</td></tr>
+              </tbody>
+            </table>
+            <dl class="hs-sum-row">
+              <div><dt>Supply</dt><dd>1,751,040</dd></div>
+              <div data-op="+"><dt>Tax</dt><dd>175,104</dd></div>
+              <div data-op="="><dt>Total</dt><dd>1,926,144</dd></div>
+              <div data-op="−"><dt>Paid</dt><dd>0</dd></div>
+              <div data-op="=" data-tone="warning"><dt>Due</dt><dd>1,926,144</dd></div>
+            </dl>
+          </div>
+          <pre tabindex="0"><code>&lt;div class="hs-panel"&gt;
+  &lt;div class="hs-panel__head"&gt;&lt;h3&gt;Items&lt;span&gt;2&lt;/span&gt;&lt;/h3&gt;&lt;span data-tone="warning"&gt;1 to check&lt;/span&gt;&lt;/div&gt;
+  &lt;table class="hs-table hs-table--compact"&gt;…&lt;/table&gt;
+  &lt;dl class="hs-sum-row"&gt;
+    &lt;div&gt;&lt;dt&gt;Supply&lt;/dt&gt;&lt;dd&gt;1,751,040&lt;/dd&gt;&lt;/div&gt;
+    &lt;div data-op="+"&gt;&lt;dt&gt;Tax&lt;/dt&gt;&lt;dd&gt;175,104&lt;/dd&gt;&lt;/div&gt;
+    &lt;div data-op="="&gt;&lt;dt&gt;Total&lt;/dt&gt;&lt;dd&gt;1,926,144&lt;/dd&gt;&lt;/div&gt;
+    &lt;div data-op="−"&gt;&lt;dt&gt;Paid&lt;/dt&gt;&lt;dd&gt;0&lt;/dd&gt;&lt;/div&gt;
+    &lt;div data-op="=" data-tone="warning"&gt;&lt;dt&gt;Due&lt;/dt&gt;&lt;dd&gt;1,926,144&lt;/dd&gt;&lt;/div&gt;
+  &lt;/dl&gt;
+&lt;/div&gt;</code></pre>
+          <ul>
+            <li>
+              <strong>A sum row says how the answer was reached.</strong> <code>.hs-sum-row</code> is a
+              <code>&lt;dl&gt;</code> of cells; <code>data-op</code> writes the sign before a cell and the last cell is the
+              answer. It is not a row of KPI tiles — those are separate facts (<code>u-stat</code>). Set
+              <code>--hs-sum-count</code> when there are not five cells. Below 768px it folds to two columns and the
+              signs go, so keep the labels readable on their own.
+            </li>
+            <li>
+              <strong>A side that is worked in is wider.</strong> <code>.hs-detail__cols</code> keeps a 340px side for
+              reading; add <code>.hs-detail__cols--wide-side</code> (372px) when the side has its own field — a record
+              to write in, a checklist. <code>.hs-detail__stack</code> stacks several panels in either column.
+            </li>
+          </ul>
+        </u-group-box>
+
         <u-group-box level="2" title="Edit form — assembled, not a dedicated kit">
           <p>
             Same story as the list screen: no purpose-built "edit-form kit" component

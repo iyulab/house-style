@@ -128,3 +128,23 @@ test('the floating main action and the header button it replaces never show toge
   assert.equal(rule(phone, '.hs-fab')?.get('display'), 'flex');
   assert.equal(rule(phone, '.hs-fab')?.get('position'), 'sticky');
 });
+
+test('the detail side keeps 340px unless the wide side is asked for', () => {
+  assert.equal(rule(patterns, '.hs-detail__cols > :last-child:not(:first-child)')?.get('min-width'), 'min(var(--hs-detail-side, 340px), 100%)');
+  assert.equal(rule(patterns, '.hs-detail__cols--wide-side')?.get('--hs-detail-side'), '372px');
+});
+
+test('a panel draws its surface and leaves the inset to its parts', () => {
+  const panel = rule(patterns, '.hs-panel');
+  assert.equal(panel?.get('background'), 'var(--u-panel-bg-color)');
+  assert.equal(panel?.has('padding'), false, 'tables and split columns run to the edge');
+  assert.equal(rule(patterns, '.hs-panel__head > :last-child:not(:first-child)')?.get('margin-inline-start'), 'auto');
+});
+
+test('a sum row writes each operator before its figure, and drops them when the row folds', () => {
+  assert.equal(rule(patterns, '.hs-sum-row > div[data-op]::before')?.get('content'), 'attr(data-op)');
+  assert.equal(rule(patterns, '.hs-sum-row dd')?.get('font-variant-numeric'), 'tabular-nums');
+  const phone = patterns.slice(patterns.lastIndexOf('@media (max-width: 767.98px)'));
+  assert.equal(rule(phone, '.hs-sum-row > div[data-op]::before')?.get('display'), 'none');
+  assert.equal(rule(phone, '.hs-sum-row > div:last-child')?.get('grid-column'), '1 / -1');
+});

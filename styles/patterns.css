@@ -194,7 +194,124 @@ tr[aria-selected='true'] .hs-row-actions {
 }
 .hs-detail__cols > :last-child:not(:first-child) {
   flex-grow: 0;
-  min-width: min(340px, 100%);
+  min-width: min(var(--hs-detail-side, 340px), 100%);
+}
+/* A wider side (372px) — for a side that is worked in, not only read: a record with its own field, a checklist. */
+.hs-detail__cols--wide-side { --hs-detail-side: 372px; }
+/* Either column may be a stack of surfaces. */
+.hs-detail__stack {
+  display: grid;
+  gap: var(--hs-section-gap, 20px);
+}
+
+/* ── Panel — a flat surface whose content runs to its edges: a head row (title, a count, one remark or link at the
+ *    end), then tables, split columns and lists that draw their own inset. A card pads its body; a panel does not. ── */
+.hs-panel {
+  overflow: hidden;
+  min-width: 0;
+  background: var(--u-panel-bg-color);
+  border: 1px solid var(--u-border-color-weak);
+  border-radius: var(--u-radius-lg);
+}
+.hs-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--u-space-xs, 4px) var(--u-space-md, 12px);
+  padding: var(--u-space-md, 12px) var(--hs-panel-inset, 18px) 10px;
+  border-block-end: 1px solid var(--u-border-color-weak);
+}
+.hs-panel__head > :is(h2, h3) {
+  margin: 0;
+  font-size: var(--u-text-title-size);
+  line-height: var(--u-text-title-leading);
+  font-weight: var(--u-text-title-weight, 600);
+}
+.hs-panel__head > :is(h2, h3) > span {
+  margin-inline-start: 6px;
+  font-size: var(--hs-text-dense-size, 13px);
+  font-weight: 500;
+  color: var(--u-txt-color-weak);
+}
+.hs-panel__head > :last-child:not(:first-child) { margin-inline-start: auto; }
+.hs-panel__head > :is(a, span, p) {
+  margin-block: 0;
+  font-size: var(--hs-text-dense-size, 13px);
+  line-height: 18px;
+  color: var(--u-txt-color-weak);
+}
+.hs-panel__head > a { font-weight: 600; color: var(--u-link-txt-color); text-decoration: none; }
+.hs-panel__head > [data-tone='warning'] { font-weight: 600; color: var(--u-warning-color-strong); }
+.hs-panel__head > [data-tone='danger'] { font-weight: 600; color: var(--u-danger-color-strong); }
+.hs-panel__body { padding: var(--u-space-lg, 16px) var(--hs-panel-inset, 18px); }
+/* Columns side by side on the panel, a hairline between them; one under another when the panel is narrow. */
+.hs-panel__split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+.hs-panel__split > * {
+  min-width: 0;
+  padding: var(--u-space-md, 12px) var(--hs-panel-inset, 18px) 14px;
+  box-shadow: 1px 0 0 var(--u-border-color-weak), 0 1px 0 var(--u-border-color-weak);
+}
+
+/* ── Sum row — figures joined by their operators: supply + tax = total − paid = due. Each cell is a `<div>` in a
+ *    `<dl>` with `data-op` for the sign before it; the last cell is the answer. Two columns when narrow. ── */
+.hs-sum-row {
+  display: grid;
+  grid-template-columns: repeat(var(--hs-sum-count, 5), minmax(0, 1fr));
+  margin: 0;
+  border-block-start: 1px solid var(--u-border-color-weak);
+}
+.hs-sum-row > div {
+  position: relative;
+  min-width: 0;
+  padding: 10px var(--hs-panel-inset, 18px) var(--u-space-md, 12px);
+  border-inline-end: 1px solid var(--u-border-color-weak);
+}
+.hs-sum-row > div:last-child { border-inline-end: 0; background: var(--u-bg-color-raised); }
+.hs-sum-row dt {
+  font-size: var(--hs-text-dense-size, 13px);
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--u-txt-color-weak);
+}
+.hs-sum-row dd {
+  margin: 0;
+  font-size: var(--hs-text-figure-size, 20px);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hs-sum-row [data-tone='warning'] dd { color: var(--u-warning-color-strong); }
+.hs-sum-row [data-tone='danger'] dd { color: var(--u-danger-color-strong); }
+.hs-sum-row > div[data-op]::before {
+  content: attr(data-op);
+  position: absolute;
+  inset-inline-start: -9px;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 999px;
+  background: var(--u-panel-bg-color);
+  border: 1px solid var(--u-border-color-weak);
+  font-size: var(--u-text-label-size, 12px);
+  line-height: 1;
+  font-weight: 600;
+  color: var(--u-txt-color-weak);
+}
+@media (max-width: 767.98px) {
+  .hs-sum-row { grid-template-columns: 1fr 1fr; }
+  .hs-sum-row > div { border-block-end: 1px solid var(--u-border-color-weak); }
+  .hs-sum-row > div:nth-child(even) { border-inline-end: 0; }
+  .hs-sum-row > div:last-child { grid-column: 1 / -1; border-block-end: 0; }
+  .hs-sum-row > div[data-op]::before { display: none; }
 }
 .hs-grid-cards {
   display: grid;

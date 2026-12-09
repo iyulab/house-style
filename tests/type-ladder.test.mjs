@@ -40,10 +40,11 @@ function sizes(source) {
   return out;
 }
 
-test('the house steps sit on the ladder: dense 13 between body and label, hero 28 (display 24 + 4)', () => {
+test('the house steps sit on the ladder: dense 13 between body and label, hero 28 (display 24 + 4), figure 20 (title 18 + 2)', () => {
   assert.ok(lightRoot.length > 0);
   assert.equal(px('--hs-text-dense-size'), 13);
   assert.equal(px('--hs-text-hero-size'), 28);
+  assert.equal(px('--hs-text-figure-size'), 20);
 });
 
 for (const file of ['patterns.css', 'marks.css', 'components.css']) {
