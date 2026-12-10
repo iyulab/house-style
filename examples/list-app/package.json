@@ -10,11 +10,11 @@
   },
   "dependencies": {
     "@iyulab/components": "^3.0.0",
-    "@iyulab/data-components": "^0.62.1",
+    "@iyulab/data-components": "^0.63.0",
     "@iyulab/enterprise": "^0.42.0",
-    "@iyulab/flex-table": "^0.81.0",
+    "@iyulab/flex-table": "^0.82.0",
     "@iyulab/house-style": "^0.18.0",
-    "@iyulab/modern-app": "^0.69.0",
+    "@iyulab/modern-app": "^0.70.0",
     "lit": "^3.3.3"
   },
   "devDependencies": {
