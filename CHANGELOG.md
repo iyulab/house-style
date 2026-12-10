@@ -11,9 +11,12 @@
   At 390px the 32px sides left 326px for the content.
 - **20px below the page header, and its summary stops at 72 characters a line.** The space below `u-page-header` was its
   own 24px margin plus the 20px gap of `.hs-page` — 44px. A header that is a child of `.hs-page` now takes no margin, so
-  the page's gap alone spaces it; elsewhere the margin is the section gap (20px). Needs `@iyulab/modern-app` with
-  `--app-page-header-gap` and `--app-page-header-subtitle-measure`; an older one keeps its 24px and full-width summary.
+  the page's gap alone spaces it; elsewhere the margin is the section gap (20px). It is set through
+  `--app-page-header-gap` and `--app-page-header-subtitle-measure`, which `@iyulab/modern-app` reads from 0.71.0.
 - **Tables sort with line arrows** (`↑` `↓`) instead of filled triangles (`--ft-sort-asc-mark` · `--ft-sort-desc-mark`).
+- **Peer floors rise to the releases that read the tokens this sheet sets**: `@iyulab/components` `^3.12.0`
+  (`--u-canvas-bg-color`), `@iyulab/flex-table` `>=0.82.0` (sort marks), `@iyulab/modern-app` `>=0.71.0` (page header
+  gap and summary measure). With an older peer those settings did nothing.
 
 ## [0.19.0] - 2026-12-10
 
