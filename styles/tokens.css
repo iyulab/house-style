@@ -581,6 +581,10 @@
 
   /* Shell (`@iyulab/modern-app`) — a 240px sidebar of 38px rows with 18px icons, a flat current item */
   --app-main-padding:           var(--hs-page-padding);
+  /* Page header — 20 below it (the section gap), a summary that stops at 72 characters a line. A header that is a
+     child of `.hs-page` takes no margin: the page's gap already spaces it (patterns.css). */
+  --app-page-header-gap:              var(--hs-section-gap);
+  --app-page-header-subtitle-measure: 72ch;
   --app-sidebar-width:          240px;
   --app-sidebar-item-radius:    8px;
   --app-sidebar-item-gap:       10px;
@@ -598,6 +602,16 @@
 @media (pointer: coarse) {
   :root {
     --u-target-size: 44px;
+  }
+}
+
+/* ── Page padding on a phone ─────────────────────────────────────────────────────────────────────────────────────
+   Below the shell's small width (767.98px) the page keeps 14px at the top and sides: at 390px the desktop 32px sides
+   would leave 326px for the content. The bottom stays 48px. The shell reads the padding it draws and tells docked bars
+   (`--u-page-inset-*`), so they follow. */
+@media (max-width: 767.98px) {
+  :root {
+    --hs-page-padding: 14px 14px 48px;
   }
 }
 

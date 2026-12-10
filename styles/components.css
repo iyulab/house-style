@@ -29,6 +29,11 @@
 :where(body) {
   font-size: var(--u-text-body-size);
   line-height: var(--u-text-body-leading);
+  /* Korean wraps between words, not inside one (the browser's default breaks a Korean word anywhere). A word longer
+     than its line — a code, an address — still breaks rather than overflowing. Inherited, so it reaches into the
+     components' shadow roots too. */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 :where(h1) {
   font-size: var(--u-text-display-size);
@@ -374,6 +379,9 @@ flex-table {
   --ft-row-odd-hover-bg: var(--u-bg-color-hover);
   --ft-border-color: var(--u-border-color);
   --ft-selection-bg: var(--u-primary-bg-color);
+  /* Sort marks — line arrows, not filled triangles. */
+  --ft-sort-asc-mark: '↑';
+  --ft-sort-desc-mark: '↓';
 }
 flex-table.hs-compact,
 .hs-compact flex-table {

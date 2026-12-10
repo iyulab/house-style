@@ -79,6 +79,10 @@
   gap: var(--hs-section-gap, 20px);
   min-width: 0;
 }
+/* The page's gap spaces its header — a header margin on top of it would double the space below the title. */
+.hs-page > u-page-header {
+  --app-page-header-gap: 0;
+}
 
 
 /* ── Plain table — for small server-rendered tables that do not need a grid ──

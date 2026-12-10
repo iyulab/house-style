@@ -1,5 +1,20 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- **Korean text wraps between words.** The page sets `word-break: keep-all; overflow-wrap: anywhere` — a Korean word no
+  longer breaks in the middle, and a word longer than its line (a code, an address) still breaks instead of overflowing.
+  It is inherited, so text inside components follows. An application rule on `body` still wins.
+- **Page padding on a phone is 14px at the top and sides** (below 767.98px; 20px · 32px above). The bottom stays 48px.
+  At 390px the 32px sides left 326px for the content.
+- **20px below the page header, and its summary stops at 72 characters a line.** The space below `u-page-header` was its
+  own 24px margin plus the 20px gap of `.hs-page` — 44px. A header that is a child of `.hs-page` now takes no margin, so
+  the page's gap alone spaces it; elsewhere the margin is the section gap (20px). Needs `@iyulab/modern-app` with
+  `--app-page-header-gap` and `--app-page-header-subtitle-measure`; an older one keeps its 24px and full-width summary.
+- **Tables sort with line arrows** (`↑` `↓`) instead of filled triangles (`--ft-sort-asc-mark` · `--ft-sort-desc-mark`).
+
 ## [0.19.0] - 2026-12-10
 
 ### Added
