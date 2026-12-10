@@ -13,7 +13,7 @@
     "@iyulab/data-components": "^0.63.0",
     "@iyulab/enterprise": "^0.42.0",
     "@iyulab/flex-table": "^0.82.0",
-    "@iyulab/house-style": "^0.19.0",
+    "@iyulab/house-style": "^0.20.0",
     "@iyulab/modern-app": "^0.71.0",
     "lit": "^3.3.3"
   },
