@@ -1,11 +1,11 @@
 import { LitElement, html } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 
-import '@iyulab/components/dist/components/input/UInput.js';
-import '@iyulab/components/dist/components/button/UButton.js';
+import '@iyulab/components/input';
+import '@iyulab/components/button';
 import '@iyulab/modern-app/dist/components/EmptyState.js';
-import type { UInput } from '@iyulab/components/dist/components/input/UInput.js';
-import { Locale } from '@iyulab/components/dist/utilities/Locale.js';
+import type { UInput } from '@iyulab/components/input';
+import { Locale } from '@iyulab/components/utilities/locale';
 
 const FILTER_ITEMS = ['Aster Trading', 'Blue Harbor Co.', 'Cedar & Finch'];
 

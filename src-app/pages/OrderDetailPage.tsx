@@ -4,7 +4,7 @@ import '@iyulab/modern-app/dist/components/MasterDetailLayout.js';
 // 227회 쓰는 동안 이 레퍼런스 앱은 0회 썼고, 그 어긋남을 `예제 정합` 자가 지목했다.
 import { PageHeader } from '@iyulab/modern-app/react/PageHeader.js';
 import { StatusTag, STATUS_COLOR, STATUS_LABEL } from '../components/StatusTag.js';
-import { Dialog } from '@iyulab/components/dist/utilities/Dialog.js';
+import { Dialog } from '@iyulab/components/utilities/dialog';
 import './OrderDetailPage.css';
 import { InfoSection } from '@iyulab/modern-app/react/InfoSection.js';
 import { InfoField } from '@iyulab/modern-app/react/InfoField.js';

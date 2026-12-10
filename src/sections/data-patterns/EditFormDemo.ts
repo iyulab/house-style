@@ -1,21 +1,21 @@
 import { LitElement, html } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 
-import '@iyulab/components/dist/components/date-picker/UDatePicker.js';
-import '@iyulab/components/dist/components/button/UButton.js';
-import '@iyulab/components/dist/components/alert/UAlert.js';
-import '@iyulab/components/dist/components/badge/UBadge.js';
+import '@iyulab/components/date-picker';
+import '@iyulab/components/button';
+import '@iyulab/components/alert';
+import '@iyulab/components/badge';
 import '@iyulab/modern-app/dist/components/SidePanel.js';
-import '@iyulab/components/dist/components/input/UInput.js';
-import '@iyulab/components/dist/components/select/USelect.js';
-import '@iyulab/components/dist/components/option/UOption.js';
-import '@iyulab/components/dist/components/field/UField.js';
+import '@iyulab/components/input';
+import '@iyulab/components/select';
+import '@iyulab/components/option';
+import '@iyulab/components/field';
 import '@iyulab/modern-app/dist/components/InfoSection.js';
-import { UFormControlElement } from '@iyulab/components/dist/components/UFormControlElement.js';
+import { UFormControlElement } from '@iyulab/components/base';
 import { ApiError, applyFieldErrors } from '@iyulab/enterprise';
 import { UnsavedChangesController, confirmDiscardChanges } from '@iyulab/modern-app';
 import type { SidePanel } from '@iyulab/modern-app/dist/components/SidePanel.js';
-import type { USelect } from '@iyulab/components/dist/components/select/USelect.js';
+import type { USelect } from '@iyulab/components/select';
 
 /**
  * One line of the error summary — the field's label, the control's own message, and the control to go back to.

@@ -1,4 +1,4 @@
-import { Theme } from '@iyulab/components/dist/utilities/Theme.js';
+import { Theme } from '@iyulab/components/utilities/theme';
 
 /**
  * The reference app renders outside `@iyulab/modern-app`'s `app.load()` (which normally owns

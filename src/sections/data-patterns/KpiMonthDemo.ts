@@ -1,16 +1,16 @@
 import { LitElement, html } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 
-import '@iyulab/components/dist/components/button/UButton.js';
-import '@iyulab/components/dist/components/icon/UIcon.js';
-import '@iyulab/components/dist/components/progress-bar/UProgressBar.js';
-import '@iyulab/components/dist/components/progress-ring/UProgressRing.js';
+import '@iyulab/components/button';
+import '@iyulab/components/icon';
+import '@iyulab/components/progress-bar';
+import '@iyulab/components/progress-ring';
 import '@iyulab/modern-app/dist/components/InfoSection.js';
 import '@iyulab/modern-app/dist/components/InfoField.js';
 // The line chart, and the sheet that gives it the page's colours.
 import '@iyulab/u-widgets/charts';
 import '@iyulab/u-widgets/themes/components.css';
-import { Locale } from '@iyulab/components/dist/utilities/Locale.js';
+import { Locale } from '@iyulab/components/utilities/locale';
 
 /** New deals per month; no figure was recorded for some months. */
 const DEALS: Record<string, number> = {

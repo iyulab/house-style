@@ -2,14 +2,14 @@ import { LitElement, html } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 import { live } from 'lit/directives/live.js';
 
-import '@iyulab/components/dist/components/button/UButton.js';
-import '@iyulab/components/dist/components/chip/UChip.js';
-import '@iyulab/components/dist/components/icon/UIcon.js';
-import '@iyulab/components/dist/components/input/UInput.js';
+import '@iyulab/components/button';
+import '@iyulab/components/chip';
+import '@iyulab/components/icon';
+import '@iyulab/components/input';
 import '@iyulab/data-components/dist/components/u-rich-table/URichTable.js';
-import type { UChip } from '@iyulab/components/dist/components/chip/UChip.js';
-import type { UInput } from '@iyulab/components/dist/components/input/UInput.js';
-import { Locale } from '@iyulab/components/dist/utilities/Locale.js';
+import type { UChip } from '@iyulab/components/chip';
+import type { UInput } from '@iyulab/components/input';
+import { Locale } from '@iyulab/components/utilities/locale';
 
 import { COLUMNS, PAGED_ROWS, PAGED_PAGE_SIZE } from './constants.js';
 

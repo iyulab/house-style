@@ -1,6 +1,6 @@
 import { html } from 'lit';
 import { app } from '@iyulab/modern-app';
-import { Theme } from '@iyulab/components/dist/utilities/Theme.js';
+import { Theme } from '@iyulab/components/utilities/theme';
 
 // The house theme this site documents, loaded the way an application loads it: one static
 // import. It sits in the `iyu.house` cascade layer, so neither its position in the bundle nor

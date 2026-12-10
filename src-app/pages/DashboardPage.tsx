@@ -16,7 +16,7 @@ import { ORDERS } from '../mocks/data.js';
 // frame them. `@iyulab/components/react` does ship a `UCard` wrapper, but this page uses the
 // card purely as a frame — no props, no events — so the raw custom element registered via the
 // deep-import + JSX augmentation pattern OrderDetailPage.tsx already uses is enough here.
-import '@iyulab/components/dist/components/card/UCard.js';
+import '@iyulab/components/card';
 import { PageHeader } from '@iyulab/modern-app/react/PageHeader.js';
 import { navigate } from '@iyulab/router';
 import { won } from '../lib/money.js';

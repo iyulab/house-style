@@ -1,9 +1,9 @@
 import { LitElement, html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 
-import '@iyulab/components/dist/components/date-picker/UDatePicker.js';
-import '@iyulab/components/dist/components/button/UButton.js';
-import '@iyulab/components/dist/components/badge/UBadge.js';
+import '@iyulab/components/date-picker';
+import '@iyulab/components/button';
+import '@iyulab/components/badge';
 import '@iyulab/modern-app/dist/components/PageHeader.js';
 import '@iyulab/modern-app/dist/components/GroupBox.js';
 import '@iyulab/modern-app/dist/components/InfoSection.js';
@@ -14,7 +14,7 @@ import '@iyulab/data-components/dist/components/u-rich-table/URichTable.js';
 import '@iyulab/data-components/dist/components/u-record-picker/URecordPicker.js';
 import type { ColumnDef } from '@iyulab/data-components/dist/components/u-rich-table/types.js';
 import type { PickerItem } from '@iyulab/data-components/dist/components/u-record-picker/types.js';
-import { Locale } from '@iyulab/components/dist/utilities/Locale.js';
+import { Locale } from '@iyulab/components/utilities/locale';
 
 import './data-patterns/ListScreenDemo.js';
 import './data-patterns/SearchScreenDemo.js';

@@ -17,7 +17,7 @@ import { usePermission } from '../lib/permissions.js';
 import { won } from '../lib/money.js';
 import NewOrderDrawer from './NewOrderDrawer.js';
 import { StatusTag } from '../components/StatusTag.js';
-import { Dialog } from '@iyulab/components/dist/utilities/Dialog.js';
+import { Dialog } from '@iyulab/components/utilities/dialog';
 import type { Order, OrderStatus } from '../mocks/data.js';
 
 

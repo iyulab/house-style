@@ -1,11 +1,11 @@
 import { LitElement, html } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 
-import '@iyulab/components/dist/components/alert/UAlert.js';
-import '@iyulab/components/dist/components/progress-bar/UProgressBar.js';
-import '@iyulab/components/dist/components/skeleton/USkeleton.js';
-import '@iyulab/components/dist/components/spinner/USpinner.js';
-import '@iyulab/components/dist/components/button/UButton.js';
+import '@iyulab/components/alert';
+import '@iyulab/components/progress-bar';
+import '@iyulab/components/skeleton';
+import '@iyulab/components/spinner';
+import '@iyulab/components/button';
 import '@iyulab/modern-app/dist/components/PageHeader.js';
 import '@iyulab/modern-app/dist/components/GroupBox.js';
 import '@iyulab/modern-app/dist/components/InfoSection.js';

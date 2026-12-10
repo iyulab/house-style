@@ -1,22 +1,22 @@
 import { LitElement, html } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 
-import '@iyulab/components/dist/components/input/UInput.js';
-import '@iyulab/components/dist/components/select/USelect.js';
-import '@iyulab/components/dist/components/option/UOption.js';
-import '@iyulab/components/dist/components/date-range-picker/UDateRangePicker.js';
-import '@iyulab/components/dist/components/field/UField.js';
-import '@iyulab/components/dist/components/button/UButton.js';
-import '@iyulab/components/dist/components/alert/UAlert.js';
+import '@iyulab/components/input';
+import '@iyulab/components/select';
+import '@iyulab/components/option';
+import '@iyulab/components/date-range-picker';
+import '@iyulab/components/field';
+import '@iyulab/components/button';
+import '@iyulab/components/alert';
 import '@iyulab/modern-app/dist/components/InfoSection.js';
 import '@iyulab/modern-app/dist/components/EmptyState.js';
 import '@iyulab/modern-app/dist/components/ActionBar.js';
 import '@iyulab/data-components/dist/components/u-rich-table/URichTable.js';
 import type { ColumnDef } from '@iyulab/data-components/dist/components/u-rich-table/types.js';
-import type { UInput } from '@iyulab/components/dist/components/input/UInput.js';
-import type { USelect } from '@iyulab/components/dist/components/select/USelect.js';
-import type { UDateRangePicker } from '@iyulab/components/dist/components/date-range-picker/UDateRangePicker.js';
-import { Locale } from '@iyulab/components/dist/utilities/Locale.js';
+import type { UInput } from '@iyulab/components/input';
+import type { USelect } from '@iyulab/components/select';
+import type { UDateRangePicker } from '@iyulab/components/date-range-picker';
+import { Locale } from '@iyulab/components/utilities/locale';
 
 import { PAGED_ROWS, PAGED_PAGE_SIZE, renderStatusTag } from './constants.js';
 

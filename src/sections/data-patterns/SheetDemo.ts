@@ -1,7 +1,7 @@
 import { LitElement, html } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 
-import '@iyulab/components/dist/components/input/UInput.js';
+import '@iyulab/components/input';
 
 /** One line of the sheet. Amounts are whole currency units. */
 interface Line { id: string; item: string; qty: number; price: number; }

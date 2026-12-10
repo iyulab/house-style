@@ -1,6 +1,6 @@
 import { LitElement, html } from 'lit';
 import { customElement, property } from 'lit/decorators.js';
-import '@iyulab/components/dist/components/copy-button/UCopyButton.js';
+import '@iyulab/components/copy-button';
 
 /**
  * «Show code» under a live demo — the demo's own source file, imported with Vite's `?raw`.

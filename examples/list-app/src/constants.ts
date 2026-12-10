@@ -1,7 +1,7 @@
 import { html } from 'lit';
 import type { ColumnDef } from '@iyulab/data-components/dist/components/u-rich-table/types.js';
 // `renderStatusTag` creates the element, so this module is what registers it.
-import '@iyulab/components/dist/components/tag/UTag.js';
+import '@iyulab/components/tag';
 
 export const COLUMNS: ColumnDef[] = [
   // On a phone the table draws cards: the customer heads each card, the order number follows as label and value.

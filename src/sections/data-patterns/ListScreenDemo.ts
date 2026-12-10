@@ -3,15 +3,15 @@ import { customElement, state } from 'lit/decorators.js';
 import { createArraySource } from '@iyulab/flex-table/array';
 
 import '@iyulab/enterprise/list-page';
-import '@iyulab/components/dist/components/button/UButton.js';
-import '@iyulab/components/dist/components/input/UInput.js';
-import '@iyulab/components/dist/components/select/USelect.js';
-import '@iyulab/components/dist/components/option/UOption.js';
-import '@iyulab/components/dist/components/pagination/UPagination.js';
+import '@iyulab/components/button';
+import '@iyulab/components/input';
+import '@iyulab/components/select';
+import '@iyulab/components/option';
+import '@iyulab/components/pagination';
 import '@iyulab/modern-app/dist/components/EmptyState.js';
 import '@iyulab/data-components/dist/components/u-rich-table/URichTable.js';
 import '@iyulab/data-components/dist/components/data-view/UDataView.js';
-import type { USelect } from '@iyulab/components/dist/components/select/USelect.js';
+import type { USelect } from '@iyulab/components/select';
 import type { URichTable } from '@iyulab/data-components/dist/components/u-rich-table/URichTable.js';
 import type { RichTableEventMap } from '@iyulab/data-components/dist/components/u-rich-table/types.js';
 

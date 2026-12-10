@@ -1,12 +1,12 @@
 import { LitElement, html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 
-import '@iyulab/components/dist/components/card/UCard.js';
-import '@iyulab/components/dist/components/button/UButton.js';
+import '@iyulab/components/card';
+import '@iyulab/components/button';
 import '@iyulab/modern-app/dist/components/PageHeader.js';
 import '@iyulab/modern-app/dist/components/GroupBox.js';
 import '@iyulab/modern-app/dist/components/InfoSection.js';
-import { Dialog } from '@iyulab/components/dist/utilities/Dialog.js';
+import { Dialog } from '@iyulab/components/utilities/dialog';
 
 /**
  * §3 Component graphics & depth.

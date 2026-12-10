@@ -1,11 +1,11 @@
 import { LitElement, html } from 'lit';
 import { customElement, state } from 'lit/decorators.js';
 
-import '@iyulab/components/dist/components/button/UButton.js';
-import '@iyulab/components/dist/components/input/UInput.js';
-import '@iyulab/components/dist/components/select/USelect.js';
-import '@iyulab/components/dist/components/option/UOption.js';
-import '@iyulab/components/dist/components/field/UField.js';
+import '@iyulab/components/button';
+import '@iyulab/components/input';
+import '@iyulab/components/select';
+import '@iyulab/components/option';
+import '@iyulab/components/field';
 import '@iyulab/modern-app/dist/components/PageHeader.js';
 import '@iyulab/modern-app/dist/components/GroupBox.js';
 import '@iyulab/modern-app/dist/components/InfoSection.js';
@@ -15,8 +15,8 @@ import '@iyulab/modern-app/dist/components/Wizard.js';
 import '@iyulab/modern-app/dist/components/EmptyState.js';
 import type { WizardStep, WizardStepChangeDetail } from '@iyulab/modern-app/dist/components/Wizard.js';
 import type { Wizard } from '@iyulab/modern-app/dist/components/Wizard.js';
-import type { UInput } from '@iyulab/components/dist/components/input/UInput.js';
-import type { USelect } from '@iyulab/components/dist/components/select/USelect.js';
+import type { UInput } from '@iyulab/components/input';
+import type { USelect } from '@iyulab/components/select';
 
 /**
  * §5 User flows (CRUD / Wizard / Bulk).

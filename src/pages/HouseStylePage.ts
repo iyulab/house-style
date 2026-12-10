@@ -3,10 +3,10 @@ import { customElement, state } from 'lit/decorators.js';
 
 import '@iyulab/modern-app/dist/components/PageHeader.js';
 import '@iyulab/modern-app/dist/components/GroupBox.js';
-import '@iyulab/components/dist/components/copy-button/UCopyButton.js';
-import '@iyulab/components/dist/components/radio/URadio.js';
-import '@iyulab/components/dist/components/option/UOption.js';
-import { Theme } from '@iyulab/components/dist/utilities/Theme.js';
+import '@iyulab/components/copy-button';
+import '@iyulab/components/radio';
+import '@iyulab/components/option';
+import { Theme } from '@iyulab/components/utilities/theme';
 import '../sections/data-patterns/ListScreenDemo.js';
 import '../internals/DemoSource.js';
 import { CATEGORIES, TIERS } from '../categories.js';

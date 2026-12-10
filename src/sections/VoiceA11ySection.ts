@@ -1,9 +1,9 @@
 import { LitElement, html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 
-import { Locale, type LocaleMessageKey } from '@iyulab/components/dist/utilities/Locale.js';
-import '@iyulab/components/dist/components/input/UInput.js';
-import '@iyulab/components/dist/components/field/UField.js';
+import { Locale, type LocaleMessageKey } from '@iyulab/components/utilities/locale';
+import '@iyulab/components/input';
+import '@iyulab/components/field';
 import '@iyulab/modern-app/dist/components/PageHeader.js';
 import '@iyulab/modern-app/dist/components/GroupBox.js';
 import '@iyulab/modern-app/dist/components/InfoSection.js';

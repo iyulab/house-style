@@ -1,4 +1,4 @@
-import { formatCurrency } from '@iyulab/components/dist/utilities/format.js';
+import { formatCurrency } from '@iyulab/components/utilities/format';
 
 /**
  * An amount in won, in the app's locale — the same formatter `InfoField format="currency"` uses, so a total reads
