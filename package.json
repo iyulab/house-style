@@ -73,7 +73,7 @@
   },
   "devDependencies": {
     "@iyulab/components": "^3.12.0",
-    "@iyulab/data-components": "^0.63.0",
+    "@iyulab/data-components": "^0.64.0",
     "@iyulab/enterprise": "^0.42.0",
     "@iyulab/flex-table": "^0.82.0",
     "@iyulab/modern-app": "^0.71.0",
