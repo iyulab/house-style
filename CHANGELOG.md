@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.21.0] - 2026-12-16
+
+### Changed
+
+- **`@iyulab/components` 4 is accepted** (peer `^3.12.0 || ^4.0.0`). The theme itself is unchanged: it sets tokens and
+  parts by name, and 4.0 keeps them. With 4.0, take the releases of the other `@iyulab` packages that require it.
+- The guide and the sample application run on 4.0: imports use its named subpaths, and the sample calls
+  `registerCdnIconLibraries(['bootstrap'])` for the Bootstrap icons it draws — 4.0 no longer registers the CDN icon
+  libraries by itself.
+
 ## [0.20.0] - 2026-12-10
 
 ### Changed
