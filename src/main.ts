@@ -1,5 +1,6 @@
 import { html } from 'lit';
 import { app } from '@iyulab/modern-app';
+import { registerCdnIconLibraries } from '@iyulab/components';
 import { Theme } from '@iyulab/components/utilities/theme';
 
 // The house theme this site documents, loaded the way an application loads it: one static
@@ -21,6 +22,9 @@ import './sections/DeploymentSection.js';
 import './sections/ThemeSection.js';
 
 const base = import.meta.env.BASE_URL;
+
+// The guide's menu and demos draw Bootstrap icons.
+registerCdnIconLibraries(['bootstrap']);
 
 /** Each category's page — keyed by the path `categories.ts` declares. */
 const SECTIONS: Record<string, () => unknown> = {
