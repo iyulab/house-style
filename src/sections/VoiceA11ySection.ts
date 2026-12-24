@@ -14,10 +14,43 @@ const SHIPPED_WORDS: LocaleMessageKey[] = ['apply', 'cancel', 'confirm', 'ok', '
 /**
  * §7 Voice & tone + accessibility.
  *
- * Graded "partial" — a few concrete, already-built pieces shown live below;
- * the part that would require inventing new normative content (a contrast
- * standard document) is named as a gap, not filled in.
+ * A few concrete, already-built pieces shown live, and an index of what the
+ * packages' tests measure — with what nobody has measured said beside it.
  */
+const REPO = 'https://github.com/iyulab';
+
+/** What the packages' own tests measure, and where. Facts about a test run — not a statement of conformance. */
+const CHECKED: { what: string; how: string; where: [label: string, href: string][] }[] = [
+  {
+    what: 'Text contrast 4.5 and non-text contrast 3.0 for the role colour tokens, light and dark',
+    how: 'Computed from the token sheet',
+    where: [['token-contrast', `${REPO}/node-components/blob/main/tests/build/token-contrast.test.ts`]],
+  },
+  {
+    what: 'Pointer targets are 24×24 CSS px or spaced to match, and take a press where they are drawn (text size 14px and up)',
+    how: 'Real presses in Chromium',
+    where: [['target-size', `${REPO}/node-components/blob/main/tests/browser/target-size.browser.test.ts`]],
+  },
+  {
+    what: 'The focus ring, a switch’s two states and an invalid field can be told apart when the system sets the colours',
+    how: 'Pixels in Chromium with forced colours on',
+    where: [
+      ['forced-colors-focus', `${REPO}/node-components/blob/main/tests/browser/forced-colors-focus.browser.test.ts`],
+      ['forced-colors-state', `${REPO}/node-components/blob/main/tests/browser/forced-colors-state.browser.test.ts`],
+    ],
+  },
+  {
+    what: 'A field’s label and description reach the control inside it as its accessible name and description',
+    how: 'Chromium',
+    where: [['field-label-association', `${REPO}/node-components/blob/main/tests/browser/field-label-association.browser.test.ts`]],
+  },
+  {
+    what: 'What a screen reader said over links in a chat message and in the app shell',
+    how: 'NVDA with Chromium on Windows, 12 October 2026 — chat-components 0.25.1 and modern-app 0.52.1. Not repeated on later versions',
+    where: [],
+  },
+];
+
 @customElement('house-voice-a11y-section')
 export class VoiceA11ySection extends LitElement {
   protected createRenderRoot() {
@@ -97,10 +130,25 @@ export class VoiceA11ySection extends LitElement {
         </p>
       </u-group-box>
 
-      <u-group-box level="2" title="Not yet decided">
+      <u-group-box level="2" title="What has been checked">
         <p>
-          There is no public-facing accessibility standard document yet (a minimum
-          contrast ratio, a focus-ring specification) for consumers to reference.
+          These are measurements, not a statement of conformance: a finished app is what conforms, and
+          what an app draws itself is its own to check. The tests run in Chromium before every release of
+          the package they belong to.
+        </p>
+        <ul style="max-width: 68ch; display: grid; gap: 0.75em">
+          ${CHECKED.map(
+            ({ what, how, where }) => html`<li>
+              ${what}.<br />
+              ${how}${where.map(([label, href], i) => html`${i ? ', ' : ' — '}<a href=${href}>${label}</a>`)}.
+            </li>`,
+          )}
+        </ul>
+        <p>
+          <strong>Not checked:</strong> VoiceOver and TalkBack on a real device, a screen reader other than
+          NVDA, and an audit by anyone outside the project. The component library’s
+          <a href=${`${REPO}/node-components#accessibility`}>README</a> lists each criterion with its test, and which
+          of the 33 items of the Korean guideline (KWCAG 2.2) an app has to see to itself.
         </p>
       </u-group-box>
     `;
