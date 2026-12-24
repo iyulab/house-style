@@ -1,5 +1,20 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- **Two steps above the board ladder** — `--hs-text-board-figure-size` (88px) for the number a board is read for and
+  `--hs-text-board-clock-size` (76px), with the patterns `.hs-board-figure` and `.hs-board-clock` that set them.
+
+### Changed
+
+- **The board scale fits the screen.** Every length of `hs-scale="board"` is now a multiple of `--hs-board-unit`, which is
+  1px on a 1920×1080 screen: nothing changes there, a larger TV shows the same picture larger and a smaller one smaller,
+  instead of leaving room or overflowing. An upright screen keeps its sizes; the unit stops at 0.5px, so running text is
+  never below 14px. `--hs-board-unit: 1px` on the element brings the fixed sizes back;
+  `calc(100vw / 1920)` suits a layout that is landscape only and may meet an upright screen.
+
 ## [0.21.0] - 2026-12-16
 
 ### Changed

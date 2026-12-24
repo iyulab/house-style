@@ -22,6 +22,7 @@ function px(name, seen = new Set()) {
   const decl = [...tokens.matchAll(new RegExp(String.raw`${name}\s*:\s*([^;]+);`, 'g'))].map((m) => m[1].trim());
   assert.ok(decl.length > 0, `${name} is declared in tokens.css`);
   const expr = decl[0]
+    .replace(/var\(--hs-board-unit\)/g, '1') // 1px on the 1920×1080 screen the board sizes are written for
     .replace(/var\((--[\w-]+)\)/g, (_, n) => String(px(n, seen)))
     .replace(/calc\(/g, '(')
     .replace(/(\d+(?:\.\d+)?)px/g, '$1');
@@ -73,7 +74,7 @@ test('board scale: the same ladder about twice as large, its derived steps resta
   const at = tokens.indexOf('[hs-scale="board"]');
   assert.ok(at > 0, 'tokens.css declares [hs-scale="board"]');
   const block = tokens.slice(at, tokens.indexOf('}', at));
-  const value = (name) => Number(block.match(new RegExp(String.raw`${name}\s*:\s*(\d+)px`))?.[1]);
+  const value = (name) => Number(block.match(new RegExp(String.raw`${name}\s*:\s*calc\(var\(--hs-board-unit\) \* (\d+)\)`))?.[1]);
   const steps = ['display', 'title', 'subtitle', 'body', 'label', 'caption', 'overline'].map((s) => [s, value(`--u-text-${s}-size`)]);
   for (const [step, size] of steps) assert.ok(size >= 22, `board ${step} ${size}px is readable across a room (≥ 22px)`);
   // The ladder keeps its order: each step at least the next one down.
@@ -81,4 +82,19 @@ test('board scale: the same ladder about twice as large, its derived steps resta
   // A derivation resolves where it is declared — the root one would keep root sizes inside the board.
   assert.match(block, /--hs-text-dense-size\s*:\s*calc\(/);
   assert.match(block, /--hs-text-hero-size\s*:\s*calc\(/);
+});
+
+test('board unit: 1px at 1920×1080, in proportion on other screens, upright too, and never below half', () => {
+  const at = tokens.indexOf('[hs-scale="board"]');
+  const block = tokens.slice(at, tokens.indexOf('}', at));
+  const decl = block.match(/--hs-board-unit\s*:\s*([^;]+);/)[1];
+  const unit = (w, h) => Function('min', 'max', `return ${decl.replace(/100vw/g, w).replace(/100dvh/g, h).replace(/px/g, '')}`)(Math.min, Math.max);
+  assert.equal(unit(1920, 1080), 1);
+  assert.equal(unit(1080, 1920), 1);
+  assert.equal(unit(3840, 2160), 2);
+  assert.equal(unit(1440, 900), 0.75);
+  assert.equal(unit(1920, 540), 0.5);
+  assert.equal(unit(390, 844), 0.5);
+  // A length left out of the unit would not follow the screen.
+  assert.deepEqual([...block.replace(decl, '').matchAll(/[\w-]+\s*:[^;]*\d+px[^;]*;/g)].map((m) => m[0]), []);
 });

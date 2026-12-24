@@ -527,4 +527,9 @@ tr[aria-selected='true'] .hs-row-actions {
   .hs-table--editable td > :is(input, select, textarea):hover { border-color: CanvasText; }
 }
 
+/* The two things a wall board is read for (`hs-scale="board"`): its figure and its clock, above the ladder. */
+.hs-board-figure, .hs-board-clock { font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hs-board-figure { font-size: var(--hs-text-board-figure-size, 88px); }
+.hs-board-clock { font-size: var(--hs-text-board-clock-size, 76px); }
+
 } /* @layer iyu.house */

@@ -620,39 +620,50 @@
    ladder about twice the house one: the smallest text 22px, running text 28px, a headline 56px — read at 5–8 m on a
    1080p screen. Spacing, rows and the larger radii step up with it, so components inside (tags, buttons, info
    fields, tables) keep their proportions. The house steps derived from the ladder are restated here: a derivation
-   resolves where it is declared, and the root one would keep the root sizes. */
+   resolves where it is declared, and the root one would keep the root sizes.
+
+   Every length is a multiple of `--hs-board-unit`: 1px on a 1920×1080 screen, more on a larger one, less on a smaller
+   one, so a board shows the same picture on any TV. The long side is measured against 1920 and the short one against
+   1080 — a screen hung upright keeps its sizes. It stops at 0.5px (running text 14px), which a phone reaches. Set
+   `--hs-board-unit: 1px` on the element for fixed sizes, or `100vw / 1920` when the layout is landscape only and may
+   meet an upright screen: it then shrinks to the width instead of being cut. Two steps stand above the ladder: the figure a board is read
+   for (88px) and its clock (76px). */
 [hs-scale="board"] {
-  --u-text-display-size:  56px;
-  --u-text-title-size:    40px;
-  --u-text-subtitle-size: 32px;
-  --u-text-body-size:     28px;
-  --u-text-label-size:    24px;
-  --u-text-caption-size:  24px;
-  --u-text-overline-size: 22px;
+  --hs-board-unit: max(0.5px, min(max(100vw, 100dvh) / 1920, min(100vw, 100dvh) / 1080));
+  --u-text-display-size:  calc(var(--hs-board-unit) * 56);
+  --u-text-title-size:    calc(var(--hs-board-unit) * 40);
+  --u-text-subtitle-size: calc(var(--hs-board-unit) * 32);
+  --u-text-body-size:     calc(var(--hs-board-unit) * 28);
+  --u-text-label-size:    calc(var(--hs-board-unit) * 24);
+  --u-text-caption-size:  calc(var(--hs-board-unit) * 24);
+  --u-text-overline-size: calc(var(--hs-board-unit) * 22);
   --hs-text-dense-size: calc((var(--u-text-body-size) + var(--u-text-label-size)) / 2);
-  --hs-text-hero-size:  calc(var(--u-text-display-size) + 8px);
-  --hs-text-figure-size: calc(var(--u-text-title-size) + 2px);
-  --hs-text-signal-size: calc(var(--u-text-display-size) + 32px);
+  --hs-text-hero-size:  calc(var(--u-text-display-size) + var(--hs-board-unit) * 8);
+  --hs-text-figure-size: calc(var(--u-text-title-size) + var(--hs-board-unit) * 2);
+  --hs-text-signal-size: calc(var(--u-text-display-size) + var(--hs-board-unit) * 32);
 
-  --u-space-3xs:  4px;
-  --u-space-2xs:  8px;
-  --u-space-xs:  12px;
-  --u-space-sm:  16px;
-  --u-space-md:  24px;
-  --u-space-lg:  32px;
-  --u-space-xl:  40px;
-  --u-space-2xl: 48px;
-  --u-space-3xl: 64px;
-  --u-space-4xl: 80px;
+  --hs-text-board-figure-size: calc(var(--hs-board-unit) * 88);
+  --hs-text-board-clock-size:  calc(var(--hs-board-unit) * 76);
 
-  --u-radius-lg:  16px;
-  --u-radius-xl:  20px;
-  --u-radius-2xl: 24px;
-  --u-radius-3xl: 32px;
+  --u-space-3xs:  calc(var(--hs-board-unit) * 4);
+  --u-space-2xs:  calc(var(--hs-board-unit) * 8);
+  --u-space-xs:   calc(var(--hs-board-unit) * 12);
+  --u-space-sm:   calc(var(--hs-board-unit) * 16);
+  --u-space-md:   calc(var(--hs-board-unit) * 24);
+  --u-space-lg:   calc(var(--hs-board-unit) * 32);
+  --u-space-xl:   calc(var(--hs-board-unit) * 40);
+  --u-space-2xl: calc(var(--hs-board-unit) * 48);
+  --u-space-3xl: calc(var(--hs-board-unit) * 64);
+  --u-space-4xl: calc(var(--hs-board-unit) * 80);
 
-  --hs-row:          88px;
-  --hs-row-compact:  72px;
-  --hs-section-gap:  40px;
+  --u-radius-lg:  calc(var(--hs-board-unit) * 16);
+  --u-radius-xl:  calc(var(--hs-board-unit) * 20);
+  --u-radius-2xl: calc(var(--hs-board-unit) * 24);
+  --u-radius-3xl: calc(var(--hs-board-unit) * 32);
+
+  --hs-row:          calc(var(--hs-board-unit) * 88);
+  --hs-row-compact:  calc(var(--hs-board-unit) * 72);
+  --hs-section-gap:  calc(var(--hs-board-unit) * 40);
   font-size: var(--u-text-body-size);
 }
 
