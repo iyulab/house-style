@@ -149,6 +149,10 @@ test('a sum row writes each operator before its figure, and drops them when the 
   assert.equal(rule(phone, '.hs-sum-row > div:last-child')?.get('grid-column'), '1 / -1');
 });
 
+test('the current step is twice as thick as its neighbours and its name is bold, also inside other components', () => {
+  assert.match(components, /:root\s*\{[^}]*--steps-bar-height:\s*4px;[^}]*--steps-current-bar-height:\s*8px;[^}]*--steps-current-title-weight:\s*700;/);
+});
+
 test('time lanes draw what is under way in the «now» role, which follows the accent', () => {
   assert.equal(rule(components, 'd-time-lanes')?.get('--d-lanes-now-color'), 'var(--hs-now-color)');
   assert.match(read('tokens.css'), /--hs-now-color:\s*var\(--hs-accent\);/);

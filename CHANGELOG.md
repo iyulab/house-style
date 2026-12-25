@@ -9,6 +9,11 @@
 
 ### Changed
 
+- **The current step of `u-steps` is marked by its shape.** With `bars` and `compact` it is 8px thick between bars of 4px (all
+  were 6px), and with `bars` its name is bold — the colour is left to say whether it is late. The weight needs the
+  `@iyulab/components` release that has `--steps-current-title-weight`. To keep the old look:
+  `:root { --steps-bar-height: 6px; --steps-current-bar-height: 6px; --steps-current-title-weight: 600; }`. An application
+  that sets `--steps-bar-height` itself sets `--steps-current-bar-height` too.
 - **The board scale fits the screen.** Every length of `hs-scale="board"` is now a multiple of `--hs-board-unit`, which is
   1px on a 1920×1080 screen: nothing changes there, a larger TV shows the same picture larger and a smaller one smaller,
   instead of leaving room or overflowing. An upright screen keeps its sizes; the unit stops at 0.5px, so running text is

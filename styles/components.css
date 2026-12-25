@@ -346,6 +346,11 @@ u-alert[inline]::part(content) {
  *    shadow root where a `u-steps` rule in this sheet does not reach — a custom property inherits across it. ── */
 :root {
   --steps-current-color: var(--hs-accent-fill);
+  /* The current step stands out by shape as well — twice as thick, its name bold — so that its colour is free to say how
+     it is doing. An application that sets one of the two heights sets the other. */
+  --steps-bar-height: 4px;
+  --steps-current-bar-height: 8px;
+  --steps-current-title-weight: 700;
 }
 
 /* ── Card — flat surface, hairline border; shadow is for things that float ── */
