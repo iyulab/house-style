@@ -1,6 +1,6 @@
 {
   "name": "@iyulab/house-style",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "description": "The iyulab house theme: a CSS-only theme for @iyulab components — tokens, component recipes, line-of-business layout patterns and a Tailwind CSS v4 preset — plus the guide site that documents it.",
   "license": "MIT",
   "repository": {
@@ -73,12 +73,12 @@
   },
   "devDependencies": {
     "@iyulab/components": "^4.0.0",
-    "@iyulab/data-components": "^0.65.0",
-    "@iyulab/enterprise": "^0.43.0",
-    "@iyulab/flex-table": "^0.84.0",
-    "@iyulab/modern-app": "^0.73.0",
-    "@iyulab/router": "^0.28.0",
-    "@iyulab/u-widgets": "^0.58.0",
+    "@iyulab/data-components": "^0.66.0",
+    "@iyulab/enterprise": "^0.44.0",
+    "@iyulab/flex-table": "^0.85.0",
+    "@iyulab/modern-app": "^0.74.0",
+    "@iyulab/router": "^0.29.0",
+    "@iyulab/u-widgets": "^0.59.0",
     "@lit/react": "^1.0.8",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
