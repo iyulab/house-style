@@ -78,7 +78,7 @@
     "@iyulab/flex-table": "^0.85.0",
     "@iyulab/modern-app": "^0.74.0",
     "@iyulab/router": "^0.29.0",
-    "@iyulab/u-widgets": "^0.60.0",
+    "@iyulab/u-widgets": "^0.61.0",
     "@lit/react": "^1.0.8",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
