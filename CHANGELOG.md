@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- **An inline alert keeps room for its words in a narrow place.** The actions beside the text take at most half of the
+  width and wrap below one another past that; two buttons in a side panel used to leave the title one word per line.
+
 ## [0.22.0] - 2026-12-30
 
 ### Added

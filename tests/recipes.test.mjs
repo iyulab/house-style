@@ -68,10 +68,14 @@ test('the contrast preset re-scopes the neutral roles inside the sidebar to the 
 });
 
 test('an inline alert puts its actions in a right-hand column', () => {
-  assert.equal(rule(components, 'u-alert[inline]::part(container)')?.get('display'), 'grid');
+  const container = rule(components, 'u-alert[inline]::part(container)');
+  assert.equal(container?.get('display'), 'grid');
+  // In a narrow place two actions used to leave the title one word per line.
+  assert.equal(container?.get('grid-template-columns'), 'minmax(0, 1fr) fit-content(50%)');
   const footer = rule(components, 'u-alert[inline]::part(footer)');
   assert.equal(footer?.get('grid-column'), '2');
   assert.equal(footer?.get('grid-row'), '1 / span 2');
+  assert.equal(footer?.get('flex-wrap'), 'wrap');
 });
 
 test('the 0.4.0 deprecations are gone', () => {
